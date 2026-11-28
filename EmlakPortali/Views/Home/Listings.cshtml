@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "İlanlar";
+}
+
+<h3>Tüm İlanlar</h3>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <label>Kategori</label>
+                <select class="form-control" id="cbCategory" asp-items="@ViewBag.Categories">
+                    <option value="0">Tümü</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-2">
+                <label>İlan Tipi</label>
+                <select class="form-control" id="cbType">
+                    <option value="">Tümü</option>
+                    <option value="Satılık">Satılık</option>
+                    <option value="Kiralık">Kiralık</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-2">
+                <label>&nbsp;</label><br />
+                <button class="btn btn-primary" id="btnFiltrele"><i class="fas fa-search"></i> Filtrele</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>İlanlar <span class="badge bg-secondary" id="lblCount">0</span></h4>
+<hr />
+<div class="row" id="divListings">
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            GetListings();
+
+            $("#btnFiltrele").click(function () {
+                GetListings();
+            });
+
+            function GetListings() {
+                $.ajax({
+                    url: "/Home/GetListings",
+                    method: "Get",
+                    data: { categoryId: $("#cbCategory").val(), listingType: $("#cbType").val() },
+                    success: function (d) {
+                        DataToCards(d);
+                    },
+                    error: function () {
+                        alert("İlanlar yüklenemedi!");
+                    }
+                });
+            }
+
+            function DataToCards(data) {
+                $("#divListings").empty();
+                $("#lblCount").html(data.length);
+
+                if (data.length == 0) {
+                    $("#divListings").html('<div class="col-md-12"><div class="alert alert-warning">Aradığınız kriterde ilan bulunamadı!</div></div>');
+                    return;
+                }
+
+                var cards = "";
+                $.each(data, function (i, item) {
+                    cards += '<div class="col-md-4 mb-4">';
+                    cards += '<div class="card h-100">';
+                    cards += '<img src="/listingPhotos/' + item.photoUrl + '" class="card-img-top" style="height:200px;object-fit:cover;" />';
+                    cards += '<div class="card-body">';
+                    if (item.listingType == "Satılık") {
+                        cards += '<span class="badge bg-danger">Satılık</span> ';
+                    } else {
+                        cards += '<span class="badge bg-success">Kiralık</span> ';
+                    }
+                    cards += '<span class="badge bg-info">' + item.categoryName + '</span>';
+                    cards += '<h5 class="card-title mt-2">' + item.title + '</h5>';
+                    cards += '<p class="card-text text-muted mb-1"><i class="fas fa-map-marker-alt"></i> ' + item.city + ' / ' + item.district + '</p>';
+                    cards += '<p class="card-text mb-1">' + item.roomCount + ' - ' + item.squareMeter + ' m²</p>';
+                    cards += '<h5 class="text-primary">' + Number(item.price).toLocaleString("tr-TR") + ' TL</h5>';
+                    cards += '</div>';
+                    cards += '<div class="card-footer"><a href="/Home/Detail/' + item.id + '" class="btn btn-primary btn-sm">Detay</a></div>';
+                    cards += '</div></div>';
+                });
+                $("#divListings").append(cards);
+            }
+        });
+    </script>
+}

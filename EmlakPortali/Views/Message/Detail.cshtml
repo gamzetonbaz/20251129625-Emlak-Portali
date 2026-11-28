@@ -1,0 +1,24 @@
+@model MessageModel
+@{
+    ViewData["Title"] = "Mesaj";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h3>Mesaj Detayı</h3></div>
+            <div class="card-body">
+                <table class="table">
+                    <tr><th>Gönderen</th><td>@Model.FullName</td></tr>
+                    <tr><th>E-Posta</th><td>@Model.Email</td></tr>
+                    <tr><th>Telefon</th><td>@Model.Phone</td></tr>
+                    <tr><th>İlan</th><td>@Model.ListingTitle</td></tr>
+                    <tr><th>Tarih</th><td>@Model.Created</td></tr>
+                    <tr><th>Mesaj</th><td>@Model.Text</td></tr>
+                </table>
+                <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Sil</a>
+            </div>
+        </div>
+    </div>
+</div>

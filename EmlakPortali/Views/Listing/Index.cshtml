@@ -1,0 +1,88 @@
+@model List<ListingModel>
+@{
+    ViewData["Title"] = "İlanlar";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header"><h3>İlanlar</h3></div>
+            <div class="card-body">
+                <a asp-action="Add" class="btn btn-outline-primary mb-3">Ekle</a>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Fotoğraf</th>
+                            <th>Başlık</th>
+                            <th>Kategori</th>
+                            <th>Tip</th>
+                            <th>Fiyat</th>
+                            <th>İl / İlçe</th>
+                            <th>Durumu</th>
+                            <th>Düzenle - Sil</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td><img src="~/listingPhotos/@item.PhotoUrl" style="height:50px;" /></td>
+                                <td>@item.Title</td>
+                                <td>@item.CategoryName</td>
+                                <td>@item.ListingType</td>
+                                <td>@item.Price.ToString("N0") TL</td>
+                                <td>@item.City / @item.District</td>
+                                <td>
+                                    @* AJAX ile durum değiştirme *@
+                                    @if (item.IsActive)
+                                    {
+                                        <button class="btn btn-success btn-sm btnStatus" data-id="@item.Id">Aktif</button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-danger btn-sm btnStatus" data-id="@item.Id">Pasif</button>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                Toplam İlan Sayısı : @Model.Count
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".btnStatus").click(function () {
+                var btn = $(this);
+                var id = btn.attr("data-id");
+                $.ajax({
+                    url: "/Listing/ChangeStatus/" + id,
+                    method: "Post",
+                    data: "",
+                    success: function (d) {
+                        if (d.status) {
+                            btn.removeClass("btn-danger").addClass("btn-success").html("Aktif");
+                        } else {
+                            btn.removeClass("btn-success").addClass("btn-danger").html("Pasif");
+                        }
+                    },
+                    error: function () {
+                        alert("Durum değiştirilemedi!");
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,53 @@
+@model List<CategoryModel>
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><h3>Kategoriler</h3></div>
+            <div class="card-body">
+                <a asp-action="Add" class="btn btn-outline-primary mb-3">Ekle</a>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Kategori Adı</th>
+                            <th>İlan Sayısı</th>
+                            <th>Durumu</th>
+                            <th>Düzenle - Sil</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>@item.ListingCount</td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success text-white">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger text-white">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                Toplam Kategori Sayısı : @Model.Count
+            </div>
+        </div>
+    </div>
+</div>

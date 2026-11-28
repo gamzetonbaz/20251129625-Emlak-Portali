@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "Panel";
+}
+
+<h1 class="h3 mb-4 text-gray-800">Yönetim Paneli</h1>
+
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Toplam İlan</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.ListingCount <small class="text-muted">(@ViewBag.ActiveListingCount aktif)</small></div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-building fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Kategori</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.CategoryCount</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-list fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Kullanıcı</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.UserCount</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Okunmamış Mesaj</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.UnreadMessageCount</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-envelope fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <div class="card shadow">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Son Gelen Mesajlar</h6></div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>Gönderen</th><th>İlan</th><th>Durum</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Message item in ViewBag.LastMessages)
+                        {
+                            <tr>
+                                <td>@item.FullName</td>
+                                <td>@(item.Listing != null ? item.Listing.Title : "-")</td>
+                                <td>
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="badge bg-success text-white">Okundu</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-white">Yeni</span>
+                                    }
+                                </td>
+                                <td><a asp-controller="Message" asp-action="Detail" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Oku</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 mb-4">
+        <div class="card shadow">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">En Çok Görüntülenen İlanlar</h6></div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>İlan</th><th>Görüntülenme</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Listing item in ViewBag.MostViewed)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>@item.ViewCount</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
