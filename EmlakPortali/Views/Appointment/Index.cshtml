@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header"><h3>Randevular</h3></div>
+            <div class="card-body">
+                <table class="table table-hover" id="tbAppointments">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Müşteri</th>
+                            <th>İlan</th>
+                            <th>Durumu</th>
+                            <th>Düzenle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                Toplam Randevu Sayısı : <span id="lblCount">0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header"><h3 id="baslik">Randevu Ekle</h3></div>
+            <div class="card-body">
+                <div id="divResult"></div>
+                <input type="hidden" id="txtId" />
+                <div class="mb-3">
+                    <label>Müşteri Adı Soyadı</label>
+                    <input type="text" class="form-control" id="txtCustomerName" />
+                </div>
+                <div class="mb-3">
+                    <label>Telefon</label>
+                    <input type="text" class="form-control" id="txtPhone" />
+                </div>
+                <div class="mb-3">
+                    <label>İlan</label>
+                    <select class="form-control" id="cbListing" asp-items="@ViewBag.Listings">
+                        <option value="0">İlan Seçiniz</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Randevu Tarihi</label>
+                    <input type="datetime-local" class="form-control" id="txtDate" />
+                </div>
+                <div class="mb-3">
+                    <label>Not</label>
+                    <textarea rows="2" class="form-control" id="txtNote"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Durumu</label>
+                    <select class="form-control" id="cbStatus">
+                        <option value="0">Planlandı</option>
+                        <option value="1">Gösterildi</option>
+                        <option value="2">İptal Edildi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary btn-sm" id="btnKaydet">Kaydet</button>
+                <button class="btn btn-danger btn-sm" id="btnSil">Sil</button>
+                <button class="btn btn-secondary btn-sm" id="btnVazgec">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#btnSil").hide();
+            $("#txtId").val("0");
+            GetList();
+
+            function GetList() {
+                $.ajax({
+                    url: "/Appointment/List",
+                    method: "Get",
+                    data: "",
+                    success: function (d) {
+                        DataToTable(d);
+                    },
+                    error: function () {
+                        alert("Randevular yüklenemedi!");
+                    }
+                });
+            }
+
+            function DataToTable(data) {
+                $("#tbAppointments tbody").empty();
+                $("#lblCount").html(data.length);
+                var rows = "";
+                $.each(data, function (i, item) {
+                    var date = new Date(item.appointmentDate);
+                    rows += "<tr>";
+                    rows += "<td>" + date.toLocaleDateString("tr-TR") + " " + date.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + "</td>";
+                    rows += "<td>" + item.customerName + "<br /><small class='text-muted'>" + (item.phone || "") + "</small></td>";
+                    rows += "<td>" + item.listingTitle + "</td>";
+                    if (item.status == 0) {
+                        rows += '<td><span class="badge badge-warning">Planlandı</span></td>';
+                    }
+                    if (item.status == 1) {
+                        rows += '<td><span class="badge badge-success">Gösterildi</span></td>';
+                    }
+                    if (item.status == 2) {
+                        rows += '<td><span class="badge badge-secondary">İptal Edildi</span></td>';
+                    }
+                    rows += '<td><button class="btn btn-outline-primary btn-sm btnEdit" data-id="' + item.id + '">Düzenle</button></td>';
+                    rows += "</tr>";
+                });
+                if (data.length == 0) {
+                    rows = '<tr><td colspan="5" class="text-center text-muted">Henüz randevu yok.</td></tr>';
+                }
+                $("#tbAppointments tbody").append(rows);
+            }
+
+            function Clear() {
+                $("#baslik").html("Randevu Ekle");
+                $("#txtId").val("0");
+                $("#txtCustomerName").val("");
+                $("#txtPhone").val("");
+                $("#cbListing").val(0);
+                $("#txtDate").val("");
+                $("#txtNote").val("");
+                $("#cbStatus").val(0);
+                $("#btnSil").hide();
+            }
+
+            function ShowResult(d) {
+                $("#divResult").html('<div class="alert ' + (d.status ? "alert-success" : "alert-danger") + ' py-2">' + d.message + '</div>');
+                setTimeout(function () { $("#divResult").empty(); }, 3000);
+            }
+
+            $("#btnKaydet").click(function () {
+                var appointment = {
+                    Id: $("#txtId").val(),
+                    CustomerName: $("#txtCustomerName").val(),
+                    Phone: $("#txtPhone").val(),
+                    ListingId: $("#cbListing").val(),
+                    AppointmentDate: $("#txtDate").val(),
+                    Note: $("#txtNote").val(),
+                    Status: $("#cbStatus").val()
+                };
+                $.ajax({
+                    url: "/Appointment/AddUpdate",
+                    method: "Post",
+                    data: appointment,
+                    success: function (d) {
+                        ShowResult(d);
+                        if (d.status) {
+                            Clear();
+                            GetList();
+                        }
+                    },
+                    error: function () {
+                        alert("Randevu kaydedilemedi!");
+                    }
+                });
+            });
+
+            $(document).on("click", ".btnEdit", function () {
+                $("#baslik").html("Randevu Düzenle");
+                var id = $(this).attr("data-id");
+                $.ajax({
+                    url: "/Appointment/GetById/" + id,
+                    method: "Get",
+                    data: "",
+                    success: function (data) {
+                        $("#txtId").val(data.id);
+                        $("#txtCustomerName").val(data.customerName);
+                        $("#txtPhone").val(data.phone);
+                        $("#cbListing").val(data.listingId);
+                        $("#txtDate").val(data.appointmentDate.substring(0, 16));
+                        $("#txtNote").val(data.note);
+                        $("#cbStatus").val(data.status);
+                        $("#btnSil").show();
+                    },
+                    error: function () {
+                        alert("Randevu getirilemedi!");
+                    }
+                });
+            });
+
+            $("#btnSil").click(function () {
+                if (!confirm("Randevu silinsin mi?")) {
+                    return;
+                }
+                $.ajax({
+                    url: "/Appointment/Delete/" + $("#txtId").val(),
+                    method: "Post",
+                    success: function (d) {
+                        ShowResult(d);
+                        Clear();
+                        GetList();
+                    },
+                    error: function () {
+                        alert("Randevu silinemedi!");
+                    }
+                });
+            });
+
+            $("#btnVazgec").click(function () {
+                Clear();
+            });
+        });
+    </script>
+}

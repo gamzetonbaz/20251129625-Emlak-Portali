@@ -123,6 +123,89 @@ namespace EmlakPortali.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("EmlakPortali.Models.Appointment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AppointmentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CustomerName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ListingId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Updated")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ListingId");
+
+                    b.ToTable("Appointments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AppointmentDate = new DateTime(2026, 12, 10, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerName = "Mehmet Kaya",
+                            IsActive = true,
+                            ListingId = 8,
+                            Note = "Villayı yerinde görmek istiyor.",
+                            Phone = "05321234567",
+                            Status = 0,
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AppointmentDate = new DateTime(2026, 12, 11, 15, 30, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerName = "Elif Şahin",
+                            IsActive = true,
+                            ListingId = 11,
+                            Note = "Eşiyle birlikte gelecek.",
+                            Phone = "05447654321",
+                            Status = 0,
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AppointmentDate = new DateTime(2026, 12, 5, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerName = "Ali Yılmaz",
+                            IsActive = true,
+                            ListingId = 1,
+                            Note = "İstanbul anlaşmalı ofis gösterdi.",
+                            Phone = "05551112233",
+                            Status = 1,
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
             modelBuilder.Entity("EmlakPortali.Models.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -1979,6 +2062,17 @@ namespace EmlakPortali.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("EmlakPortali.Models.Appointment", b =>
+                {
+                    b.HasOne("EmlakPortali.Models.Listing", "Listing")
+                        .WithMany()
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
                 });
 
             modelBuilder.Entity("EmlakPortali.Models.Conversation", b =>

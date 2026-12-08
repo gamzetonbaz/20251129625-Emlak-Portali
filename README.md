@@ -27,7 +27,7 @@
 | Yönetici paneli tasarımı | `Views/Shared/_LayoutAdmin.cshtml` |
 | Cookie bazlı oturum ve yetkilendirme | `Program.cs` (AddIdentity, ConfigureApplicationCookie), `HomeController` (Login / Logout / Register) |
 | Yönetici sayfaları | `ListingController`, `CategoryController`, `MessageController`, `UserController`, `RoleController`, `AdminController` |
-| AJAX | Detaylı ilan filtreleme, mesajlaşma, favori ekleme, admin ilan aktif/pasif, admin galeri fotoğrafı silme |
+| AJAX | Randevular (List, GetById, AddUpdate, Delete), detaylı ilan filtreleme, mesajlaşma, favori, admin ilan arama, ilan ve kategori aktif/pasif, kullanıcı kilitleme, galeri fotoğrafı silme |
 | Kullanıcı arayüzü | `Views/Home`, `Views/Shared/_Layout.cshtml` |
 | Kullanıcı sayfaları | `ProfileController` (Profilim, Favorilerim, Mesajlarım, Mesajlaşma, Parola Değiştir) |
 | SignalR | `Hubs/EmlakHub.cs`, `wwwroot/js/adminHub.js`, `wwwroot/js/userHub.js` (üye ile emlakçı arasında anlık mesajlaşma, yeni üye ve favori bildirimi) |

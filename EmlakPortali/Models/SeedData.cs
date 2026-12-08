@@ -154,6 +154,12 @@ namespace EmlakPortali.Models
                 }
             );
 
+            modelBuilder.Entity<Appointment>().HasData(
+                new Appointment() { Id = 1, ListingId = 8, CustomerName = "Mehmet Kaya", Phone = "05321234567", AppointmentDate = new DateTime(2026, 12, 10, 11, 0, 0), Note = "Villayı yerinde görmek istiyor.", Status = 0, IsActive = true, Created = tarih, Updated = tarih },
+                new Appointment() { Id = 2, ListingId = 11, CustomerName = "Elif Şahin", Phone = "05447654321", AppointmentDate = new DateTime(2026, 12, 11, 15, 30, 0), Note = "Eşiyle birlikte gelecek.", Status = 0, IsActive = true, Created = tarih, Updated = tarih },
+                new Appointment() { Id = 3, ListingId = 1, CustomerName = "Ali Yılmaz", Phone = "05551112233", AppointmentDate = new DateTime(2026, 12, 5, 14, 0, 0), Note = "İstanbul anlaşmalı ofis gösterdi.", Status = 1, IsActive = true, Created = tarih, Updated = tarih }
+            );
+
             var photoCounts = new Dictionary<int, int> { { 1, 8 }, { 2, 8 }, { 3, 7 }, { 4, 9 }, { 5, 8 }, { 6, 6 }, { 7, 8 }, { 8, 9 }, { 9, 10 }, { 10, 9 }, { 11, 8 }, { 12, 9 }, { 13, 9 }, { 14, 5 }, { 15, 4 } };
             var photos = new List<ListingPhoto>();
             var photoId = 1;

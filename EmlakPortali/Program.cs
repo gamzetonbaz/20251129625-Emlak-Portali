@@ -21,6 +21,7 @@ builder.Services.AddScoped<ConversationRepository>();
 builder.Services.AddScoped<MessageRepository>();
 builder.Services.AddScoped<ListingPhotoRepository>();
 builder.Services.AddScoped<FavoriteRepository>();
+builder.Services.AddScoped<AppointmentRepository>();
 
 builder.Services.AddDbContext<AppDbContext>(opt =>
 {

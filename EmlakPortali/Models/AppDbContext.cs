@@ -11,6 +11,7 @@ namespace EmlakPortali.Models
         public DbSet<Message> Messages { get; set; }
         public DbSet<ListingPhoto> ListingPhotos { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -58,6 +59,12 @@ namespace EmlakPortali.Models
                 .HasOne(f => f.User)
                 .WithMany()
                 .HasForeignKey(f => f.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Listing)
+                .WithMany()
+                .HasForeignKey(a => a.ListingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Seed();
