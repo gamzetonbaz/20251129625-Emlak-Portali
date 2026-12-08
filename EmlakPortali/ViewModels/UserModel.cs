@@ -2,8 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.ViewModels
 {
-    public class UserModel : BaseModel
+    public class UserModel
     {
+        public string Id { get; set; }
+
         [Display(Name = "Adı Soyadı")]
         [Required(ErrorMessage = "Adı Soyadı Giriniz!")]
         public string FullName { get; set; }
@@ -16,10 +18,13 @@ namespace EmlakPortali.ViewModels
         [EmailAddress(ErrorMessage = "Geçerli Bir E-Posta Giriniz!")]
         public string Email { get; set; }
 
-        [Display(Name = "Rol")]
-        public string Role { get; set; }
-
         [Display(Name = "Fotoğraf")]
         public string PhotoUrl { get; set; }
+
+        [Display(Name = "Kayıt Tarihi")]
+        public DateTime Created { get; set; }
+
+        [Display(Name = "Roller")]
+        public List<string> Roles { get; set; } = new List<string>();
     }
 }

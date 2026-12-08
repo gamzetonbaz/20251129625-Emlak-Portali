@@ -4,16 +4,12 @@ namespace EmlakPortali.ViewModels
 {
     public class MessageModel : BaseModel
     {
-        [Display(Name = "Adı Soyadı")]
-        [Required(ErrorMessage = "Adı Soyadı Giriniz!")]
-        public string FullName { get; set; }
+        public int ConversationId { get; set; }
 
-        [Display(Name = "E-Posta")]
-        [Required(ErrorMessage = "E-Posta Giriniz!")]
-        public string Email { get; set; }
+        public string SenderId { get; set; }
 
-        [Display(Name = "Telefon")]
-        public string Phone { get; set; }
+        [Display(Name = "Gönderen")]
+        public string SenderName { get; set; }
 
         [Display(Name = "Mesaj")]
         [Required(ErrorMessage = "Mesaj Giriniz!")]
@@ -22,9 +18,6 @@ namespace EmlakPortali.ViewModels
         [Display(Name = "Okundu")]
         public bool IsRead { get; set; }
 
-        public int? ListingId { get; set; }
-
-        [Display(Name = "İlan")]
-        public string ListingTitle { get; set; }
+        public bool FromAgent { get; set; }
     }
 }

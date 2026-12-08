@@ -3,20 +3,62 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="p-5 mb-4 bg-primary text-white rounded">
-    <h1>Hayalinizdeki Evi Bulun</h1>
+<div class="hero mb-4">
+    <h1 class="fw-bold">Hayalinizdeki Evi Bulun</h1>
     <p class="lead">Satılık ve kiralık daire, villa, arsa ve işyeri ilanları Gamze Emlak'ta.</p>
-    <a asp-action="Listings" class="btn btn-light btn-lg">Tüm İlanları Gör</a>
+    <form asp-action="Listings" method="get" class="search-box mt-4">
+        <div class="row g-2">
+            <div class="col-md-5">
+                <select name="categoryId" class="form-select">
+                    <option value="0">Tüm Kategoriler</option>
+                    @foreach (CategoryModel item in ViewBag.Categories)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select name="listingType" class="form-select">
+                    <option value="">Satılık / Kiralık</option>
+                    <option value="Satılık">Satılık</option>
+                    <option value="Kiralık">Kiralık</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search"></i> İlan Ara</button>
+            </div>
+        </div>
+    </form>
 </div>
 
-<h4>Kategoriler</h4>
-<hr />
+<div class="row mb-4">
+    <div class="col-4">
+        <div class="stat-box">
+            <h3>@ViewBag.ListingCount</h3>
+            <span class="text-muted">Aktif İlan</span>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="stat-box">
+            <h3>@(((List<CategoryModel>)ViewBag.Categories).Count)</h3>
+            <span class="text-muted">Kategori</span>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="stat-box">
+            <h3>@ViewBag.CityCount</h3>
+            <span class="text-muted">Şehir</span>
+        </div>
+    </div>
+</div>
+
+<h4 class="section-title">Kategoriler</h4>
 <div class="row mb-4">
     @foreach (CategoryModel item in ViewBag.Categories)
     {
-        <div class="col-md mb-3">
+        <div class="col-md col-6 mb-3">
             <a asp-action="Listings" asp-route-categoryId="@item.Id" class="text-decoration-none">
-                <div class="card text-center h-100">
+                <div class="card category-card text-center h-100">
                     <div class="card-body">
                         @if (item.Name == "Daire")
                         {
@@ -30,12 +72,16 @@
                         {
                             <i class="fas fa-store fa-2x text-primary mb-2"></i>
                         }
+                        else if (item.Name == "Villa")
+                        {
+                            <i class="fas fa-swimming-pool fa-2x text-primary mb-2"></i>
+                        }
                         else
                         {
                             <i class="fas fa-home fa-2x text-primary mb-2"></i>
                         }
-                        <h5 class="text-dark">@item.Name</h5>
-                        <span class="text-muted">@item.ListingCount ilan</span>
+                        <h6 class="text-dark fw-bold mb-1">@item.Name</h6>
+                        <span class="text-muted small">@item.ListingCount ilan</span>
                     </div>
                 </div>
             </a>
@@ -43,8 +89,38 @@
     }
 </div>
 
-<h4>Son Eklenen İlanlar</h4>
-<hr />
+<h4 class="section-title">Neden Gamze Emlak?</h4>
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card category-card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-images fa-2x text-primary mb-2"></i>
+                <h6 class="fw-bold">Gerçek Fotoğraflar</h6>
+                <p class="small text-muted mb-0">Her ilanda mülkün kendisine ait, odaları tek tek gösteren fotoğraf galerisi.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card category-card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-sliders-h fa-2x text-primary mb-2"></i>
+                <h6 class="fw-bold">Detaylı Arama</h6>
+                <p class="small text-muted mb-0">Isıtma, bina yaşı, otopark, asansör ve eşya durumuna göre filtreleme.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card category-card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-comments fa-2x text-primary mb-2"></i>
+                <h6 class="fw-bold">Anında Mesajlaşma</h6>
+                <p class="small text-muted mb-0">Üye olun, emlakçımızla site üzerinden anlık olarak yazışın.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="section-title">Son Eklenen İlanlar</h4>
 <div class="row">
     @if (Model.Count == 0)
     {
@@ -52,31 +128,10 @@
     }
     @foreach (var item in Model)
     {
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <img src="~/listingPhotos/@item.PhotoUrl" class="card-img-top" style="height:200px;object-fit:cover;" />
-                <div class="card-body">
-                    @if (item.ListingType == "Satılık")
-                    {
-                        <span class="badge bg-danger">Satılık</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-success">Kiralık</span>
-                    }
-                    <span class="badge bg-info">@item.CategoryName</span>
-                    <h5 class="card-title mt-2">@item.Title</h5>
-                    <p class="card-text text-muted mb-1"><i class="fas fa-map-marker-alt"></i> @item.City / @item.District</p>
-                    <h5 class="text-primary">@item.Price.ToString("N0") TL</h5>
-                </div>
-                <div class="card-footer">
-                    <a asp-action="Detail" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Detay</a>
-                </div>
-            </div>
-        </div>
+        <partial name="_ListingCard" model="item" />
     }
 </div>
 
 <div class="text-center mb-4">
-    <a asp-action="Listings" class="btn btn-outline-primary">Tüm İlanlar</a>
+    <a asp-action="Listings" class="btn btn-primary px-4">Tüm İlanları Gör</a>
 </div>

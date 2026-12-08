@@ -28,5 +28,8 @@ namespace EmlakPortali.ViewModels
 
         [Display(Name = "Fotoğraf")]
         public IFormFile PhotoFile { get; set; }
+
+        [Display(Name = "Rol")]
+        public string Role { get; set; }
     }
 }

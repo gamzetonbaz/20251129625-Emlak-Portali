@@ -15,15 +15,17 @@ namespace EmlakPortali.Controllers
     {
         private readonly ListingRepository _listingRepository;
         private readonly CategoryRepository _categoryRepository;
+        private readonly ListingPhotoRepository _listingPhotoRepository;
         private readonly IMapper _mapper;
         private readonly INotyfService _notyf;
         private readonly IFileProvider _fileProvider;
         ResultModel _result = new ResultModel();
 
-        public ListingController(ListingRepository listingRepository, CategoryRepository categoryRepository, IMapper mapper, INotyfService notyf, IFileProvider fileProvider)
+        public ListingController(ListingRepository listingRepository, CategoryRepository categoryRepository, ListingPhotoRepository listingPhotoRepository, IMapper mapper, INotyfService notyf, IFileProvider fileProvider)
         {
             _listingRepository = listingRepository;
             _categoryRepository = categoryRepository;
+            _listingPhotoRepository = listingPhotoRepository;
             _mapper = mapper;
             _notyf = notyf;
             _fileProvider = fileProvider;
@@ -43,7 +45,7 @@ namespace EmlakPortali.Controllers
         public async Task<IActionResult> Add()
         {
             await LoadCategories();
-            return View();
+            return View(new ListingModel { IsActive = true, HeatingType = "Kombi (Doğalgaz)", ParkingType = "Yok" });
         }
 
         [HttpPost]
@@ -64,6 +66,15 @@ namespace EmlakPortali.Controllers
             listing.SquareMeter = model.SquareMeter;
             listing.City = model.City;
             listing.District = model.District;
+            listing.BuildingAge = model.BuildingAge;
+            listing.Floor = model.Floor;
+            listing.BathroomCount = model.BathroomCount;
+            listing.HeatingType = model.HeatingType;
+            listing.ParkingType = model.ParkingType;
+            listing.HasElevator = model.HasElevator;
+            listing.IsFurnished = model.IsFurnished;
+            listing.HasBalcony = model.HasBalcony;
+            listing.InSite = model.InSite;
             listing.CategoryId = model.CategoryId;
             listing.IsActive = model.IsActive;
             listing.PhotoUrl = SavePhoto(model.PhotoFile, "no-img.png");
@@ -71,14 +82,17 @@ namespace EmlakPortali.Controllers
             listing.Updated = DateTime.Now;
             await _listingRepository.AddAsync(listing);
 
+            await SaveGallery(model.GalleryFiles, listing.Id);
+
             _notyf.Success("İlan Eklendi");
             return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Update(int id)
         {
-            var listing = await _listingRepository.GetByIdAsync(id);
+            var listing = await _listingRepository.GetByIdWithPhotosAsync(id);
             var listingModel = _mapper.Map<ListingModel>(listing);
+            listingModel.Photos = _mapper.Map<List<ListingPhotoModel>>(listing.Photos.OrderBy(x => x.Id).ToList());
             await LoadCategories();
             return View(listingModel);
         }
@@ -88,6 +102,8 @@ namespace EmlakPortali.Controllers
         {
             if (!ModelState.IsValid)
             {
+                var photos = _listingPhotoRepository.Where(x => x.ListingId == model.Id).OrderBy(x => x.Id).ToList();
+                model.Photos = _mapper.Map<List<ListingPhotoModel>>(photos);
                 await LoadCategories();
                 return View(model);
             }
@@ -101,11 +117,22 @@ namespace EmlakPortali.Controllers
             listing.SquareMeter = model.SquareMeter;
             listing.City = model.City;
             listing.District = model.District;
+            listing.BuildingAge = model.BuildingAge;
+            listing.Floor = model.Floor;
+            listing.BathroomCount = model.BathroomCount;
+            listing.HeatingType = model.HeatingType;
+            listing.ParkingType = model.ParkingType;
+            listing.HasElevator = model.HasElevator;
+            listing.IsFurnished = model.IsFurnished;
+            listing.HasBalcony = model.HasBalcony;
+            listing.InSite = model.InSite;
             listing.CategoryId = model.CategoryId;
             listing.IsActive = model.IsActive;
             listing.PhotoUrl = SavePhoto(model.PhotoFile, listing.PhotoUrl);
             listing.Updated = DateTime.Now;
             await _listingRepository.UpdateAsync(listing);
+
+            await SaveGallery(model.GalleryFiles, listing.Id);
 
             _notyf.Success("İlan Güncellendi");
             return RedirectToAction("Index");
@@ -126,7 +153,6 @@ namespace EmlakPortali.Controllers
             return RedirectToAction("Index");
         }
 
-        // AJAX: ilanı aktif / pasif yapar
         [HttpPost]
         public async Task<IActionResult> ChangeStatus(int id)
         {
@@ -146,6 +172,22 @@ namespace EmlakPortali.Controllers
             return Json(_result);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> DeletePhoto(int id)
+        {
+            var photo = await _listingPhotoRepository.GetByIdAsync(id);
+            if (photo == null)
+            {
+                _result.Status = false;
+                _result.Message = "Fotoğraf Bulunamadı!";
+                return Json(_result);
+            }
+            await _listingPhotoRepository.DeleteAsync(id);
+            _result.Status = true;
+            _result.Message = "Fotoğraf Silindi";
+            return Json(_result);
+        }
+
         private async Task LoadCategories()
         {
             var categories = await _categoryRepository.GetAllAsync();
@@ -156,7 +198,24 @@ namespace EmlakPortali.Controllers
             }).ToList();
         }
 
-        // fotoğraf seçildiyse wwwroot/listingPhotos klasörüne kaydeder
+        private async Task SaveGallery(List<IFormFile> files, int listingId)
+        {
+            if (files == null)
+            {
+                return;
+            }
+            foreach (var file in files)
+            {
+                var photo = new ListingPhoto();
+                photo.ListingId = listingId;
+                photo.PhotoUrl = SavePhoto(file, null);
+                photo.IsActive = true;
+                photo.Created = DateTime.Now;
+                photo.Updated = DateTime.Now;
+                await _listingPhotoRepository.AddAsync(photo);
+            }
+        }
+
         private string SavePhoto(IFormFile photoFile, string oldPhoto)
         {
             if (photoFile == null)

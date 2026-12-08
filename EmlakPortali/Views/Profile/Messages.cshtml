@@ -1,0 +1,36 @@
+@model List<ConversationModel>
+@{
+    ViewData["Title"] = "Mesajlarım";
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <partial name="_ProfileMenu" />
+    </div>
+    <div class="col-md-9">
+        <h4 class="section-title">Mesajlarım</h4>
+        @if (Model.Count == 0)
+        {
+            <div class="alert alert-warning">Henüz mesajınız yok. İlan detay sayfasından emlakçıya mesaj gönderebilirsiniz.</div>
+        }
+        <div class="list-group info-card">
+            @foreach (var item in Model)
+            {
+                <a asp-action="Chat" asp-route-id="@item.Id" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                    <img src="~/listingPhotos/@item.ListingPhotoUrl" class="rounded me-3" style="width:80px;height:56px;object-fit:cover;" />
+                    <div class="flex-grow-1 overflow-hidden">
+                        <div class="d-flex justify-content-between">
+                            <b class="text-truncate">@item.ListingTitle</b>
+                            <small class="text-muted ms-2 text-nowrap">@item.LastMessageDate.ToString("dd.MM.yyyy HH:mm")</small>
+                        </div>
+                        <div class="text-muted small text-truncate @(item.UnreadCount > 0 ? "fw-bold text-dark" : "")">@item.LastMessage</div>
+                    </div>
+                    @if (item.UnreadCount > 0)
+                    {
+                        <span class="badge bg-danger rounded-pill ms-2">@item.UnreadCount</span>
+                    }
+                </a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,6 +1,6 @@
-# Emlak Portalı
+# Gamze Emlak - Emlak Portalı
 
-İnternet Programcılığı I dersi proje ödevi (Ara Sınav).
+İnternet Programcılığı I dersi proje ödevi (Final).
 
 - **Öğrenci:** Gamze Tonbaz - 20251129625
 - **Konu:** Emlak Portalı (numara son rakamı 5)
@@ -10,33 +10,53 @@
 - ASP.NET Core MVC (.NET 8)
 - SQL Server (LocalDB) - Entity Framework Core Code-First
 - Repository deseni (GenericRepository)
-- Cookie bazlı oturum açma ve yetkilendirme (Admin / Uye rolleri)
+- ASP.NET Core Identity (üyelik, rol yönetimi, cookie bazlı oturum)
+- SignalR (yönetim panelinde canlı bildirimler)
 - AutoMapper, AspNetCoreHero.ToastNotification (Notyf)
 - Bootstrap 5 (genel arayüz), SB Admin 2 (yönetim paneli)
 - jQuery AJAX
 
-## Vize İş Paketleri
+## İş Paketleri
 
 | İş Paketi | Nerede |
 |---|---|
-| Veritabanı tasarımı | `Models/` (Listing, Category, User, Message) |
+| Veritabanı tasarımı | `Models/` (Listing, ListingPhoto, Category, Conversation, Message, Favorite, AppUser, AppRole) |
 | Model ve ViewModeller | `Models/`, `ViewModels/` |
-| Veritabanı bağlantısı ve Migration | `appsettings.json`, `Models/AppDbContext.cs`, `Migrations/` |
+| Veritabanı bağlantısı ve Migration | `appsettings.json`, `Models/AppDbContext.cs`, `Migrations/` (Ilk, Final) |
 | Repository yapısı | `Repositories/` |
 | Yönetici paneli tasarımı | `Views/Shared/_LayoutAdmin.cshtml` |
-| Cookie bazlı oturum ve yetkilendirme | `Program.cs`, `HomeController` (Login / Logout / Register) |
-| Yönetici sayfaları | `ListingController`, `CategoryController`, `MessageController`, `UserController`, `AdminController` |
-| AJAX | Ana sayfa ilan filtreleme, ilan detayda mesaj gönderme, admin ilan aktif/pasif yapma |
+| Cookie bazlı oturum ve yetkilendirme | `Program.cs` (AddIdentity, ConfigureApplicationCookie), `HomeController` (Login / Logout / Register) |
+| Yönetici sayfaları | `ListingController`, `CategoryController`, `MessageController`, `UserController`, `RoleController`, `AdminController` |
+| AJAX | Detaylı ilan filtreleme, mesajlaşma, favori ekleme, admin ilan aktif/pasif, admin galeri fotoğrafı silme |
+| Kullanıcı arayüzü | `Views/Home`, `Views/Shared/_Layout.cshtml` |
+| Kullanıcı sayfaları | `ProfileController` (Profilim, Favorilerim, Mesajlarım, Mesajlaşma, Parola Değiştir) |
+| SignalR | `Hubs/EmlakHub.cs`, `wwwroot/js/adminHub.js`, `wwwroot/js/userHub.js` (üye ile emlakçı arasında anlık mesajlaşma, yeni üye ve favori bildirimi) |
+| ASP.NET Identity | `Models/AppUser.cs`, `Models/AppRole.cs`, `Localisation/ErrorDescription.cs` |
+| Rol yönetimi | `RoleController`, `UserController` (kullanıcıya rol atama) |
+
+## Tanıtım Videosu
+
+YouTube: (link eklenecek)
 
 ## Çalıştırma
 
-1. Projeyi Visual Studio ile açın.
-2. Package Manager Console: `Update-Database`
-3. Projeyi çalıştırın.
+1. Projeyi Visual Studio 2022 ile açın.
+2. Projeyi çalıştırın (F5). Veritabanı ilk çalıştırmada otomatik oluşturulur.
+   İsterseniz önce Package Manager Console'da `Update-Database` komutunu çalıştırabilirsiniz.
 
 ## Giriş Bilgileri
 
 | Kullanıcı Adı | Parola | Rol |
 |---|---|---|
-| admin | admin123 | Admin |
-| uye | uye123 | Uye |
+| admin | Admin123 | Admin |
+| uye | Uye123 | Uye |
+| ayse | Ayse123 | Uye |
+
+## Öne Çıkan Özellikler
+
+- Her ilanda aynı mülke ait fotoğraf galerisi
+- İlan ayrıntıları: bina yaşı, kat, banyo sayısı, ısıtma, otopark, asansör, eşyalı/eşyasız, balkon, site içi
+- Detaylı filtreleme: fiyat ve metrekare aralığı, oda sayısı, bina yaşı, ısıtma, otopark, asansör, eşya durumu, balkon, site
+- Üye ile emlakçı arasında karşılıklı, anlık mesajlaşma (SignalR)
+
+İlan fotoğrafları: Pexels (ücretsiz lisans).

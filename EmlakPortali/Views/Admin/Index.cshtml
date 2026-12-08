@@ -23,23 +23,23 @@
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Kategori</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.CategoryCount</div>
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Kullanıcı</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblUserCount">@ViewBag.UserCount</div>
                     </div>
-                    <div class="col-auto"><i class="fas fa-list fa-2x text-gray-300"></i></div>
+                    <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
                 </div>
             </div>
         </div>
     </div>
     <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-info shadow h-100 py-2">
+        <div class="card border-left-danger shadow h-100 py-2">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Kullanıcı</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.UserCount</div>
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Favori</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblFavoriteCount">@ViewBag.FavoriteCount</div>
                     </div>
-                    <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                    <div class="col-auto"><i class="fas fa-heart fa-2x text-gray-300"></i></div>
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
                         <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Okunmamış Mesaj</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.UnreadMessageCount</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblUnread">@ViewBag.UnreadMessageCount</div>
                     </div>
                     <div class="col-auto"><i class="fas fa-envelope fa-2x text-gray-300"></i></div>
                 </div>
@@ -61,38 +61,33 @@
 
 <div class="row">
     <div class="col-lg-7 mb-4">
-        <div class="card shadow">
-            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Son Gelen Mesajlar</h6></div>
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Son Mesajlaşmalar</h6></div>
             <div class="card-body">
                 <table class="table table-hover">
                     <thead>
-                        <tr><th>Gönderen</th><th>İlan</th><th>Durum</th><th></th></tr>
+                        <tr><th>Üye</th><th>İlan</th><th>Son Mesaj</th><th></th></tr>
                     </thead>
                     <tbody>
-                        @foreach (Message item in ViewBag.LastMessages)
+                        @foreach (ConversationModel item in ViewBag.LastConversations)
                         {
                             <tr>
-                                <td>@item.FullName</td>
-                                <td>@(item.Listing != null ? item.Listing.Title : "-")</td>
-                                <td>
-                                    @if (item.IsRead)
+                                <td>@item.UserFullName</td>
+                                <td>@item.ListingTitle</td>
+                                <td class="small">
+                                    @if (item.UnreadCount > 0)
                                     {
-                                        <span class="badge bg-success text-white">Okundu</span>
+                                        <span class="badge badge-danger">@item.UnreadCount yeni</span>
                                     }
-                                    else
-                                    {
-                                        <span class="badge bg-warning text-white">Yeni</span>
-                                    }
+                                    @item.LastMessage
                                 </td>
-                                <td><a asp-controller="Message" asp-action="Detail" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Oku</a></td>
+                                <td><a asp-controller="Message" asp-action="Chat" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Aç</a></td>
                             </tr>
                         }
                     </tbody>
                 </table>
             </div>
         </div>
-    </div>
-    <div class="col-lg-5 mb-4">
         <div class="card shadow">
             <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">En Çok Görüntülenen İlanlar</h6></div>
             <div class="card-body">
@@ -104,13 +99,23 @@
                         @foreach (Listing item in ViewBag.MostViewed)
                         {
                             <tr>
-                                <td>@item.Title</td>
+                                <td><img src="~/listingPhotos/@item.PhotoUrl" class="rounded mr-2" style="width:50px;height:35px;object-fit:cover;" />@item.Title</td>
                                 <td>@item.ViewCount</td>
                             </tr>
                         }
                     </tbody>
                 </table>
             </div>
+        </div>
+    </div>
+    <div class="col-lg-5 mb-4">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-bolt"></i> Canlı Bildirimler (SignalR)</h6>
+            </div>
+            <ul class="list-group list-group-flush" id="liveFeed">
+                <li class="list-group-item text-muted" id="liveFeedEmpty">Sitede yeni mesaj, üyelik veya favori olunca burada anlık görünecek.</li>
+            </ul>
         </div>
     </div>
 </div>

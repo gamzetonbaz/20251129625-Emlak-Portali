@@ -1,0 +1,85 @@
+@model ConversationModel
+@{
+    ViewData["Title"] = "Mesajlaşma";
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <partial name="_ProfileMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card info-card">
+            <div class="card-header bg-white d-flex align-items-center">
+                <img src="~/listingPhotos/@Model.ListingPhotoUrl" class="rounded me-2" style="width:60px;height:42px;object-fit:cover;" />
+                <div class="overflow-hidden">
+                    <a asp-controller="Home" asp-action="Detail" asp-route-id="@Model.ListingId" class="fw-bold text-decoration-none">@Model.ListingTitle</a><br />
+                    <small class="text-muted">Gamze Emlak · @Model.ListingPrice.ToString("N0") TL</small>
+                </div>
+                <a asp-action="Messages" class="btn btn-outline-secondary btn-sm ms-auto">Geri</a>
+            </div>
+            <div class="card-body chat-box" id="chatBox">
+                @foreach (var item in Model.Messages)
+                {
+                    <div class="chat-row @(item.FromAgent ? "theirs" : "mine")">
+                        <div class="chat-bubble">
+                            @item.Text
+                            <div class="chat-time">@item.Created.ToString("dd.MM.yyyy HH:mm")</div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="card-footer bg-white">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="txtMessage" placeholder="Mesajınızı yazın..." autocomplete="off" />
+                    <button class="btn btn-primary" id="btnSend"><i class="fas fa-paper-plane"></i> Gönder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.currentConversationId = @Model.Id;
+
+        function AddBubble(text, time, mine) {
+            var bubble = $('<div class="chat-row ' + (mine ? "mine" : "theirs") + '"><div class="chat-bubble"></div></div>');
+            bubble.find(".chat-bubble").text(text).append('<div class="chat-time">' + time + '</div>');
+            $("#chatBox").append(bubble);
+            $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
+        }
+
+        function SendMessage() {
+            var text = $("#txtMessage").val();
+            if (text.trim() == "") {
+                return;
+            }
+            $.ajax({
+                url: "/Profile/SendMessage",
+                method: "Post",
+                data: { conversationId: window.currentConversationId, text: text },
+                success: function (d) {
+                    if (d.status) {
+                        AddBubble(text, d.message, true);
+                        $("#txtMessage").val("");
+                    } else {
+                        alert(d.message);
+                    }
+                },
+                error: function () {
+                    alert("Mesaj gönderilemedi!");
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
+            $("#btnSend").click(SendMessage);
+            $("#txtMessage").keyup(function (e) {
+                if (e.key == "Enter") {
+                    SendMessage();
+                }
+            });
+        });
+    </script>
+}

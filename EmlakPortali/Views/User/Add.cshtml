@@ -35,6 +35,15 @@
                         <span asp-validation-for="PasswordConfirm" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
+                        <label asp-for="Role"></label>
+                        <select asp-for="Role" class="form-control">
+                            @foreach (string role in ViewBag.Roles)
+                            {
+                                <option value="@role" selected="@(role == "Uye")">@role</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
                         <label asp-for="PhotoFile"></label>
                         <input asp-for="PhotoFile" class="form-control" accept="image/*" />
                     </div>

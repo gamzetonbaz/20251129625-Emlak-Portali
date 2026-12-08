@@ -60,16 +60,32 @@
                             <span class="text-danger" asp-validation-for="District"></span>
                         </div>
                     </div>
+                    <partial name="_DetailFields" model="Model" />
                     <div class="mb-3">
                         <label asp-for="Description"></label>
                         <textarea class="form-control" asp-for="Description" rows="4"></textarea>
                         <span class="text-danger" asp-validation-for="Description"></span>
                     </div>
                     <div class="mb-3">
-                        <label>Mevcut Fotoğraf</label><br />
-                        <img src="~/listingPhotos/@Model.PhotoUrl" style="height:100px;" class="mb-2" />
+                        <label>Mevcut Kapak Fotoğrafı</label><br />
+                        <img src="~/listingPhotos/@Model.PhotoUrl" style="height:100px;" class="mb-2 rounded" />
                         <input class="form-control" asp-for="PhotoFile" accept="image/*" />
                         <small class="text-muted">Değiştirmek istemiyorsanız boş bırakın.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label>Galeri Fotoğrafları</label>
+                        <div class="row">
+                            @foreach (var photo in Model.Photos)
+                            {
+                                <div class="col-md-3 col-4 mb-2" id="photo-@photo.Id">
+                                    <img src="~/listingPhotos/@photo.PhotoUrl" class="img-fluid rounded" style="height:80px;width:100%;object-fit:cover;" />
+                                    <button type="button" class="btn btn-danger btn-sm btn-block mt-1 btnDeletePhoto" data-id="@photo.Id">Sil</button>
+                                </div>
+                            }
+                        </div>
+                        <label asp-for="GalleryFiles"></label>
+                        <input class="form-control" asp-for="GalleryFiles" multiple accept="image/*" />
+                        <small class="text-muted">Seçilen fotoğraflar galeriye eklenir.</small>
                     </div>
                     <div class="mb-3">
                         <input class="form-check-inline" asp-for="IsActive" />
@@ -87,4 +103,28 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $(".btnDeletePhoto").click(function () {
+                if (!confirm("Fotoğraf silinsin mi?")) {
+                    return;
+                }
+                var id = $(this).attr("data-id");
+                $.ajax({
+                    url: "/Listing/DeletePhoto/" + id,
+                    method: "Post",
+                    success: function (d) {
+                        if (d.status) {
+                            $("#photo-" + id).remove();
+                        } else {
+                            alert(d.message);
+                        }
+                    },
+                    error: function () {
+                        alert("Fotoğraf silinemedi!");
+                    }
+                });
+            });
+        });
+    </script>
 }

@@ -58,6 +58,7 @@
                             <span class="text-danger" asp-validation-for="District"></span>
                         </div>
                     </div>
+                    <partial name="_DetailFields" model="Model" />
                     <div class="mb-3">
                         <label asp-for="Description"></label>
                         <textarea class="form-control" asp-for="Description" rows="4"></textarea>
@@ -66,6 +67,11 @@
                     <div class="mb-3">
                         <label asp-for="PhotoFile"></label>
                         <input class="form-control" asp-for="PhotoFile" accept="image/*" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="GalleryFiles"></label>
+                        <input class="form-control" asp-for="GalleryFiles" multiple accept="image/*" />
+                        <small class="text-muted">Birden fazla fotoğraf seçebilirsiniz.</small>
                     </div>
                     <div class="mb-3">
                         <input class="form-check-inline" asp-for="IsActive" />

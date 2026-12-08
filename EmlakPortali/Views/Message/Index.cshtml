@@ -1,4 +1,4 @@
-@model List<MessageModel>
+@model List<ConversationModel>
 @{
     ViewData["Title"] = "Mesajlar";
 }
@@ -15,34 +15,35 @@
                 <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>Tarih</th>
-                            <th>Gönderen</th>
-                            <th>E-Posta</th>
+                            <th>Üye</th>
                             <th>İlan</th>
-                            <th>Durum</th>
-                            <th>Oku - Sil</th>
+                            <th>Son Mesaj</th>
+                            <th>Tarih</th>
+                            <th>Aç - Sil</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var item in Model)
                         {
-                            <tr>
-                                <td>@item.Created.ToShortDateString()</td>
-                                <td>@item.FullName</td>
-                                <td>@item.Email</td>
-                                <td>@item.ListingTitle</td>
+                            <tr class="@(item.UnreadCount > 0 ? "font-weight-bold" : "")">
                                 <td>
-                                    @if (item.IsRead)
-                                    {
-                                        <span class="badge bg-success text-white">Okundu</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-warning text-white">Yeni</span>
-                                    }
+                                    <img src="~/userPhotos/@item.UserPhotoUrl" class="rounded-circle mr-1" style="width:32px;height:32px;object-fit:cover;" />
+                                    @item.UserFullName
                                 </td>
                                 <td>
-                                    <a asp-action="Detail" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Oku</a>
+                                    <img src="~/listingPhotos/@item.ListingPhotoUrl" class="rounded mr-1" style="width:45px;height:32px;object-fit:cover;" />
+                                    @item.ListingTitle
+                                </td>
+                                <td>
+                                    @if (item.UnreadCount > 0)
+                                    {
+                                        <span class="badge badge-danger">@item.UnreadCount yeni</span>
+                                    }
+                                    @item.LastMessage
+                                </td>
+                                <td>@item.LastMessageDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    <a asp-action="Chat" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Aç</a>
                                     <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Sil</a>
                                 </td>
                             </tr>
@@ -51,7 +52,7 @@
                 </table>
             </div>
             <div class="card-footer">
-                Toplam Mesaj Sayısı : @Model.Count
+                Toplam Mesajlaşma Sayısı : @Model.Count
             </div>
         </div>
     </div>

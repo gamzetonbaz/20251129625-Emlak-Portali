@@ -11,6 +11,7 @@
                 <form asp-action="Update" method="post">
                     <input type="hidden" asp-for="Id" />
                     <input type="hidden" asp-for="PhotoUrl" />
+                    <input type="hidden" asp-for="UserName" />
                     <div class="mb-3 text-center">
                         <img src="~/userPhotos/@Model.PhotoUrl" class="rounded" style="height:120px;" />
                     </div>
@@ -21,7 +22,7 @@
                     </div>
                     <div class="mb-3">
                         <label asp-for="UserName"></label>
-                        <input asp-for="UserName" class="form-control" readonly />
+                        <input value="@Model.UserName" class="form-control" readonly />
                     </div>
                     <div class="mb-3">
                         <label asp-for="Email"></label>
@@ -29,11 +30,14 @@
                         <span asp-validation-for="Email" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label asp-for="Role"></label>
-                        <select asp-for="Role" class="form-control">
-                            <option value="Uye">Normal Üye</option>
-                            <option value="Admin">Yönetici Üye</option>
-                        </select>
+                        <label>Roller</label>
+                        @foreach (string role in ViewBag.Roles)
+                        {
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="role-@role" name="Roles" value="@role" checked="@Model.Roles.Contains(role)" />
+                                <label class="custom-control-label" for="role-@role">@role</label>
+                            </div>
+                        }
                     </div>
                     <div class="mb-3">
                         <input type="submit" value="Kaydet" class="btn btn-outline-primary" />

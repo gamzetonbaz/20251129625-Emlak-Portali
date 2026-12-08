@@ -6,23 +6,30 @@
     <title>@ViewData["Title"] - Gamze Emlak</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link href="~/sbadmin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-primary mb-3">
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
             <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Gamze Emlak</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Gamze Emlak</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-white" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white" asp-controller="Home" asp-action="Listings">İlanlar</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Listings">Tüm İlanlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Listings" asp-route-listingType="Satılık">Satılık</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Listings" asp-route-listingType="Kiralık">Kiralık</a>
                         </li>
                     </ul>
                     <ul class="navbar-nav">
@@ -31,26 +38,37 @@
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a>
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Index"><i class="fas fa-tachometer-alt"></i> Yönetim Paneli</a>
                                 </li>
                             }
-                            <li class="nav-item">
-                                <span class="nav-link text-white">
-                                    <img src="~/userPhotos/@User.Claims.First(c => c.Type == "PhotoUrl").Value" class="rounded-circle" style="width:25px;height:25px;object-fit:cover;" />
-                                    @User.Identity.Name
-                                </span>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="Home" asp-action="Logout">Çıkış</a>
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Profile" asp-action="Messages"><i class="fas fa-envelope"></i> Mesajlarım <span class="badge bg-danger userMsgBadge"></span></a>
+                                </li>
+                            }
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <img src="~/userPhotos/@User.Claims.First(c => c.Type == "PhotoUrl").Value" class="rounded-circle me-1" style="width:28px;height:28px;object-fit:cover;" />
+                                    @User.Claims.First(c => c.Type == "FullName").Value
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index"><i class="fas fa-user fa-fw"></i> Profilim</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Favorites"><i class="fas fa-heart fa-fw"></i> Favorilerim</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Messages"><i class="fas fa-envelope fa-fw"></i> Mesajlarım <span class="badge bg-danger userMsgBadge"></span></a></li>
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="ChangePassword"><i class="fas fa-key fa-fw"></i> Parola Değiştir</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" asp-controller="Home" asp-action="Logout"><i class="fas fa-sign-out-alt fa-fw"></i> Çıkış</a></li>
+                                </ul>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="Home" asp-action="Login">Giriş Yap</a>
+                                <a class="nav-link" asp-controller="Home" asp-action="Login"><i class="fas fa-sign-in-alt"></i> Giriş Yap</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="Home" asp-action="Register">Kayıt Ol</a>
+                                <a class="btn btn-light btn-sm ms-md-2 mt-1" asp-controller="Home" asp-action="Register">Kayıt Ol</a>
                             </li>
                         }
                     </ul>
@@ -58,20 +76,50 @@
             </div>
         </nav>
     </header>
-    <div class="container">
+
+    <div class="container mt-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
+    <footer class="site-footer mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <h5><i class="fas fa-home"></i> Gamze Emlak</h5>
+                    <p class="small mb-0">Satılık ve kiralık daire, müstakil ev, villa, arsa ve işyeri ilanları. Hayalinizdeki eve bir tık uzaktasınız.</p>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h6>Hızlı Erişim</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a asp-controller="Home" asp-action="Listings">Tüm İlanlar</a></li>
+                        <li><a asp-controller="Home" asp-action="Listings" asp-route-listingType="Satılık">Satılık İlanlar</a></li>
+                        <li><a asp-controller="Home" asp-action="Listings" asp-route-listingType="Kiralık">Kiralık İlanlar</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6>İletişim</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li><i class="fas fa-phone fa-fw"></i> 0 (212) 555 00 00</li>
+                        <li><i class="fas fa-envelope fa-fw"></i> info@gamzeemlak.com</li>
+                        <li><i class="fas fa-map-marker-alt fa-fw"></i> Kadıköy / İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center small py-2">
             &copy; 2026 - Gamze Emlak - Gamze Tonbaz - 20251129625
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
+    {
+        <script src="~/lib/microsoft/signalr/signalr.min.js"></script>
+        <script src="~/js/userHub.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 
     @await Component.InvokeAsync("Notyf")

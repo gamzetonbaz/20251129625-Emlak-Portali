@@ -1,0 +1,18 @@
+@{
+    string action = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<div class="card info-card mb-4">
+    <div class="card-body text-center">
+        <img src="~/userPhotos/@User.Claims.First(c => c.Type == "PhotoUrl").Value" class="rounded-circle mb-2" style="width:90px;height:90px;object-fit:cover;" />
+        <h6 class="fw-bold mb-0">@User.Claims.First(c => c.Type == "FullName").Value</h6>
+        <small class="text-muted">@@@User.Identity.Name</small>
+    </div>
+    <div class="list-group list-group-flush profile-menu">
+        <a asp-controller="Profile" asp-action="Index" class="list-group-item list-group-item-action @(action == "Index" ? "active" : "")"><i class="fas fa-user fa-fw"></i> Profilim</a>
+        <a asp-controller="Profile" asp-action="Favorites" class="list-group-item list-group-item-action @(action == "Favorites" ? "active" : "")"><i class="fas fa-heart fa-fw"></i> Favorilerim</a>
+        <a asp-controller="Profile" asp-action="Messages" class="list-group-item list-group-item-action @(action == "Messages" ? "active" : "")"><i class="fas fa-envelope fa-fw"></i> Mesajlarım</a>
+        <a asp-controller="Profile" asp-action="ChangePassword" class="list-group-item list-group-item-action @(action == "ChangePassword" ? "active" : "")"><i class="fas fa-key fa-fw"></i> Parola Değiştir</a>
+        <a asp-controller="Home" asp-action="Logout" class="list-group-item list-group-item-action text-danger"><i class="fas fa-sign-out-alt fa-fw"></i> Çıkış</a>
+    </div>
+</div>

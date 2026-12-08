@@ -1,37 +1,143 @@
 @{
     ViewData["Title"] = "İlanlar";
+    string listingType = ViewBag.ListingType;
 }
 
-<h3>Tüm İlanlar</h3>
+<h3 class="section-title">İlanlar</h3>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-4 mb-2">
-                <label>Kategori</label>
-                <select class="form-control" id="cbCategory" asp-items="@ViewBag.Categories">
-                    <option value="0">Tümü</option>
-                </select>
+<div class="row">
+    <div class="col-lg-3 mb-4">
+        <div class="card info-card filter-card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <b><i class="fas fa-filter"></i> Detaylı Filtre</b>
+                <button class="btn btn-link btn-sm p-0" id="btnTemizle">Temizle</button>
             </div>
-            <div class="col-md-4 mb-2">
-                <label>İlan Tipi</label>
-                <select class="form-control" id="cbType">
-                    <option value="">Tümü</option>
-                    <option value="Satılık">Satılık</option>
-                    <option value="Kiralık">Kiralık</option>
-                </select>
-            </div>
-            <div class="col-md-4 mb-2">
-                <label>&nbsp;</label><br />
-                <button class="btn btn-primary" id="btnFiltrele"><i class="fas fa-search"></i> Filtrele</button>
+            <div class="card-body" id="filterForm">
+                <div class="mb-2">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-select form-select-sm" name="categoryId" asp-items="@ViewBag.Categories">
+                        <option value="0">Tümü</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">İlan Tipi</label>
+                    <select class="form-select form-select-sm" name="listingType">
+                        <option value="">Tümü</option>
+                        <option value="Satılık" selected="@(listingType == "Satılık")">Satılık</option>
+                        <option value="Kiralık" selected="@(listingType == "Kiralık")">Kiralık</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">İl / İlçe</label>
+                    <input type="text" class="form-control form-control-sm" name="city" placeholder="Örn: İstanbul" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Fiyat (TL)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="number" class="form-control" name="minPrice" placeholder="En az" />
+                        <input type="number" class="form-control" name="maxPrice" placeholder="En çok" />
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Metrekare (m²)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="number" class="form-control" name="minSquareMeter" placeholder="En az" />
+                        <input type="number" class="form-control" name="maxSquareMeter" placeholder="En çok" />
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Oda Sayısı</label>
+                    <select class="form-select form-select-sm" name="roomCount">
+                        <option value="">Tümü</option>
+                        @foreach (var item in ListingOptions.RoomCounts)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Bina Yaşı</label>
+                    <select class="form-select form-select-sm" name="maxBuildingAge">
+                        <option value="">Tümü</option>
+                        <option value="0">0 (Yeni Bina)</option>
+                        <option value="5">5 yıl ve altı</option>
+                        <option value="10">10 yıl ve altı</option>
+                        <option value="20">20 yıl ve altı</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Isıtma</label>
+                    <select class="form-select form-select-sm" name="heatingType">
+                        <option value="">Tümü</option>
+                        @foreach (var item in ListingOptions.HeatingTypes)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Otopark</label>
+                    <select class="form-select form-select-sm" name="parkingType">
+                        <option value="">Fark Etmez</option>
+                        <option value="Var">Otopark Var</option>
+                        @foreach (var item in ListingOptions.ParkingTypes)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    </select>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label class="form-label">Asansör</label>
+                        <select class="form-select form-select-sm" name="elevator">
+                            <option value="">Fark Etmez</option>
+                            <option value="Var">Var</option>
+                            <option value="Yok">Yok</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Eşya Durumu</label>
+                        <select class="form-select form-select-sm" name="furnished">
+                            <option value="">Fark Etmez</option>
+                            <option value="Eşyalı">Eşyalı</option>
+                            <option value="Eşyasız">Eşyasız</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Balkon</label>
+                        <select class="form-select form-select-sm" name="balcony">
+                            <option value="">Fark Etmez</option>
+                            <option value="Var">Var</option>
+                            <option value="Yok">Yok</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Site İçerisinde</label>
+                        <select class="form-select form-select-sm" name="site">
+                            <option value="">Fark Etmez</option>
+                            <option value="Evet">Evet</option>
+                            <option value="Hayır">Hayır</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100" id="btnFiltrele"><i class="fas fa-search"></i> Ara</button>
             </div>
         </div>
     </div>
-</div>
 
-<h4>İlanlar <span class="badge bg-secondary" id="lblCount">0</span></h4>
-<hr />
-<div class="row" id="divListings">
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted"><b id="lblCount">0</b> ilan bulundu</span>
+            <select class="form-select form-select-sm w-auto" id="cbSort">
+                <option value="">En Yeni İlanlar</option>
+                <option value="artan">Fiyat (Önce En Düşük)</option>
+                <option value="azalan">Fiyat (Önce En Yüksek)</option>
+                <option value="yeni-bina">Bina Yaşı (Önce En Yeni)</option>
+            </select>
+        </div>
+        <div class="row" id="divListings">
+        </div>
+    </div>
 </div>
 
 @section Scripts {
@@ -44,11 +150,36 @@
                 GetListings();
             });
 
+            $("#filterForm select, #cbSort").change(function () {
+                GetListings();
+            });
+
+            $("#filterForm input").keyup(function (e) {
+                if (e.key == "Enter") {
+                    GetListings();
+                }
+            });
+
+            $("#btnTemizle").click(function () {
+                $("#filterForm input").val("");
+                $("#filterForm select").each(function () {
+                    $(this).prop("selectedIndex", 0);
+                });
+                GetListings();
+            });
+
             function GetListings() {
+                var data = { sort: $("#cbSort").val() };
+                $("#filterForm [name]").each(function () {
+                    if ($(this).val() != "") {
+                        data[$(this).attr("name")] = $(this).val();
+                    }
+                });
+
                 $.ajax({
                     url: "/Home/GetListings",
                     method: "Get",
-                    data: { categoryId: $("#cbCategory").val(), listingType: $("#cbType").val() },
+                    data: data,
                     success: function (d) {
                         DataToCards(d);
                     },
@@ -69,22 +200,29 @@
 
                 var cards = "";
                 $.each(data, function (i, item) {
-                    cards += '<div class="col-md-4 mb-4">';
-                    cards += '<div class="card h-100">';
-                    cards += '<img src="/listingPhotos/' + item.photoUrl + '" class="card-img-top" style="height:200px;object-fit:cover;" />';
-                    cards += '<div class="card-body">';
+                    cards += '<div class="col-md-6 col-xl-4 mb-4">';
+                    cards += '<div class="card listing-card h-100">';
+                    cards += '<div class="img-wrap">';
+                    cards += '<a href="/Home/Detail/' + item.id + '"><img src="/listingPhotos/' + item.photoUrl + '" class="card-img-top" /></a>';
                     if (item.listingType == "Satılık") {
-                        cards += '<span class="badge bg-danger">Satılık</span> ';
+                        cards += '<span class="badge bg-danger">Satılık</span>';
                     } else {
-                        cards += '<span class="badge bg-success">Kiralık</span> ';
+                        cards += '<span class="badge bg-success">Kiralık</span>';
                     }
-                    cards += '<span class="badge bg-info">' + item.categoryName + '</span>';
-                    cards += '<h5 class="card-title mt-2">' + item.title + '</h5>';
-                    cards += '<p class="card-text text-muted mb-1"><i class="fas fa-map-marker-alt"></i> ' + item.city + ' / ' + item.district + '</p>';
-                    cards += '<p class="card-text mb-1">' + item.roomCount + ' - ' + item.squareMeter + ' m²</p>';
-                    cards += '<h5 class="text-primary">' + Number(item.price).toLocaleString("tr-TR") + ' TL</h5>';
                     cards += '</div>';
-                    cards += '<div class="card-footer"><a href="/Home/Detail/' + item.id + '" class="btn btn-primary btn-sm">Detay</a></div>';
+                    cards += '<div class="card-body">';
+                    cards += '<span class="badge bg-light text-primary border mb-2">' + item.categoryName + '</span> ';
+                    cards += '<span class="badge bg-light text-secondary border mb-2">' + (item.isFurnished ? "Eşyalı" : "Eşyasız") + '</span>';
+                    cards += '<h5 class="card-title">' + item.title + '</h5>';
+                    cards += '<p class="text-muted small mb-2"><i class="fas fa-map-marker-alt"></i> ' + item.city + ' / ' + item.district + '</p>';
+                    cards += '<div class="features mb-2">';
+                    cards += '<span><i class="fas fa-door-open"></i> ' + item.roomCount + '</span>';
+                    cards += '<span><i class="fas fa-ruler-combined"></i> ' + item.squareMeter + ' m²</span>';
+                    cards += '<span><i class="fas fa-hourglass-half"></i> ' + (item.buildingAge == 0 ? "Yeni" : item.buildingAge + " yıl") + '</span>';
+                    cards += '</div>';
+                    cards += '<div class="price">' + Number(item.price).toLocaleString("tr-TR") + ' TL' + (item.listingType == "Kiralık" ? " / ay" : "") + '</div>';
+                    cards += '</div>';
+                    cards += '<div class="card-footer bg-white border-0 pb-3"><a href="/Home/Detail/' + item.id + '" class="btn btn-outline-primary btn-sm w-100">İlanı İncele</a></div>';
                     cards += '</div></div>';
                 });
                 $("#divListings").append(cards);

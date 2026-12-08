@@ -55,6 +55,7 @@
 				<a class="nav-link" asp-controller="Message" asp-action="Index">
 					<i class="fas fa-fw fa-envelope"></i>
 					<span>Mesajlar</span>
+					<span class="badge badge-danger ml-1" id="msgBadge"></span>
 				</a>
 			</li>
 
@@ -65,6 +66,12 @@
 				<a class="nav-link" asp-controller="User" asp-action="Index">
 					<i class="fas fa-fw fa-user"></i>
 					<span>Kullanıcılar</span>
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" asp-controller="Role" asp-action="Index">
+					<i class="fas fa-fw fa-user-shield"></i>
+					<span>Roller</span>
 				</a>
 			</li>
 			<li class="nav-item">
@@ -93,12 +100,18 @@
 					</button>
 
 					<ul class="navbar-nav ml-auto">
+						<li class="nav-item d-flex align-items-center">
+							<span class="small text-gray-600" title="SignalR bağlantı durumu">
+								<i class="fas fa-circle text-secondary" id="hubStatus"></i>
+								Çevrimiçi Yönetici: <b id="onlineAdmin">0</b>
+							</span>
+						</li>
 						<div class="topbar-divider d-none d-sm-block"></div>
 
 						<li class="nav-item dropdown no-arrow">
 							<a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 								<span class="badge bg-success text-white mr-2">Yönetici</span>
-								<span class="mr-2 d-none d-lg-inline text-gray-600 small">@User.Identity.Name</span>
+								<span class="mr-2 d-none d-lg-inline text-gray-600 small">@User.Claims.First(c => c.Type == "FullName").Value</span>
 								<img class="img-profile rounded-circle" style="object-fit:cover;" src="~/userPhotos/@User.Claims.First(c => c.Type == "PhotoUrl").Value">
 							</a>
 							<div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
@@ -118,7 +131,7 @@
 				<!-- End of Topbar -->
 
 				<div class="container-fluid">
-					@RenderBody() //sayfaların içeriği
+					@RenderBody()
 				</div>
 			</div>
 
@@ -159,6 +172,8 @@
 	<script src="~/sbadmin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 	<script src="~/sbadmin/vendor/jquery-easing/jquery.easing.min.js"></script>
 	<script src="~/sbadmin/js/sb-admin-2.min.js"></script>
+	<script src="~/lib/microsoft/signalr/signalr.min.js"></script>
+	<script src="~/js/adminHub.js"></script>
 	@await RenderSectionAsync("Scripts", required: false)
 
 	@await Component.InvokeAsync("Notyf")

@@ -1,25 +1,27 @@
 using System.Reflection;
 using AspNetCoreHero.ToastNotification;
 using AspNetCoreHero.ToastNotification.Extensions;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using EmlakPortali.Hubs;
+using EmlakPortali.Localisation;
 using EmlakPortali.Models;
 using EmlakPortali.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSignalR();
 
-// Repository yapısı
 builder.Services.AddScoped(typeof(GenericRepository<>));
 builder.Services.AddScoped<ListingRepository>();
 builder.Services.AddScoped<CategoryRepository>();
-builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<ConversationRepository>();
 builder.Services.AddScoped<MessageRepository>();
+builder.Services.AddScoped<ListingPhotoRepository>();
+builder.Services.AddScoped<FavoriteRepository>();
 
-// Veritabanı bağlantısı
 builder.Services.AddDbContext<AppDbContext>(opt =>
 {
     opt.UseSqlServer(builder.Configuration.GetConnectionString("sqlCon"));
@@ -27,7 +29,6 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 
 builder.Services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());
 
-// Bildirimler (toast)
 builder.Services.AddNotyf(config =>
 {
     config.DurationInSeconds = 5;
@@ -35,29 +36,45 @@ builder.Services.AddNotyf(config =>
     config.Position = NotyfPosition.BottomRight;
 });
 
-// Cookie bazlı oturum açma
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(opt =>
-    {
-        opt.Cookie.Name = "EmlakPortalCookie";
-        opt.ExpireTimeSpan = TimeSpan.FromDays(3);
-        opt.LoginPath = "/Home/Login";
-        opt.LogoutPath = "/Home/Logout";
-        opt.AccessDeniedPath = "/Home/AccessDenied";
-        opt.SlidingExpiration = false;
-    });
+builder.Services.AddIdentity<AppUser, AppRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireDigit = true;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(3);
+    options.Lockout.MaxFailedAccessAttempts = 3;
+})
+.AddDefaultTokenProviders()
+.AddErrorDescriber<ErrorDescription>()
+.AddClaimsPrincipalFactory<AppClaimsFactory>()
+.AddEntityFrameworkStores<AppDbContext>();
 
-// Fotoğraf yükleme için
+builder.Services.ConfigureApplicationCookie(opt =>
+{
+    opt.Cookie.Name = "GamzeEmlakCookie";
+    opt.LoginPath = new PathString("/Home/Login");
+    opt.LogoutPath = new PathString("/Home/Logout");
+    opt.AccessDeniedPath = new PathString("/Home/AccessDenied");
+    opt.ExpireTimeSpan = TimeSpan.FromDays(3);
+    opt.SlidingExpiration = true;
+});
+
 builder.Services.AddSingleton<IFileProvider>(new PhysicalFileProvider(Directory.GetCurrentDirectory()));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+await IdentitySeed.SeedAsync(app.Services);
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+app.UseStatusCodePagesWithReExecute("/Home/PageNotFound");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
@@ -67,6 +84,8 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseNotyf();
+
+app.MapHub<EmlakHub>("/emlakHub");
 
 app.MapControllerRoute(
     name: "default",

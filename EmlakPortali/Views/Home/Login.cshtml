@@ -25,7 +25,7 @@
                                 <i class="fas fa-home fa-3x text-primary mb-2"></i>
                                 <h1 class="h4 text-gray-900 mb-4">Gamze Emlak Üye Girişi</h1>
                             </div>
-                            <form class="user" asp-action="Login" method="post">
+                            <form class="user" asp-action="Login" asp-route-returnUrl="@Context.Request.Query["returnUrl"]" method="post">
                                 <div class="form-group">
                                     <input class="form-control form-control-user" asp-for="UserName" placeholder="Kullanıcı Adı">
                                     <span class="text-danger small" asp-validation-for="UserName"></span>

@@ -17,6 +17,8 @@
                             <th>Başlık</th>
                             <th>Kategori</th>
                             <th>Tip</th>
+                            <th>Oda / m²</th>
+                            <th>Eşya</th>
                             <th>Fiyat</th>
                             <th>İl / İlçe</th>
                             <th>Durumu</th>
@@ -32,10 +34,11 @@
                                 <td>@item.Title</td>
                                 <td>@item.CategoryName</td>
                                 <td>@item.ListingType</td>
+                                <td>@item.RoomCount / @item.SquareMeter m²</td>
+                                <td>@(item.IsFurnished ? "Eşyalı" : "Eşyasız")</td>
                                 <td>@item.Price.ToString("N0") TL</td>
                                 <td>@item.City / @item.District</td>
                                 <td>
-                                    @* AJAX ile durum değiştirme *@
                                     @if (item.IsActive)
                                     {
                                         <button class="btn btn-success btn-sm btnStatus" data-id="@item.Id">Aktif</button>

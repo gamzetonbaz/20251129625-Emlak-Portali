@@ -9,9 +9,11 @@ namespace EmlakPortali.Mapping
         public MapProfile()
         {
             CreateMap<Listing, ListingModel>().ReverseMap();
+            CreateMap<ListingPhoto, ListingPhotoModel>().ReverseMap();
             CreateMap<Category, CategoryModel>().ReverseMap();
-            CreateMap<User, UserModel>().ReverseMap();
-            CreateMap<Message, MessageModel>().ReverseMap();
+            CreateMap<Message, MessageModel>().ForMember(x => x.SenderName, opt => opt.MapFrom(s => s.Sender != null ? s.Sender.FullName : ""));
+            CreateMap<AppUser, UserModel>().ForMember(x => x.Roles, opt => opt.Ignore());
+            CreateMap<AppUser, ProfileModel>();
         }
     }
 }

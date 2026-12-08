@@ -1,16 +1,11 @@
 namespace EmlakPortali.Models
 {
-    // İlan tablosu
     public class Listing : BaseEntity
     {
         public string Title { get; set; }
         public string Description { get; set; }
         public decimal Price { get; set; }
-
-        // Satılık / Kiralık
         public string ListingType { get; set; }
-
-        // 3+1, 2+1 gibi
         public string RoomCount { get; set; }
         public int SquareMeter { get; set; }
         public string City { get; set; }
@@ -18,7 +13,19 @@ namespace EmlakPortali.Models
         public string PhotoUrl { get; set; }
         public int ViewCount { get; set; }
 
+        public int BuildingAge { get; set; }
+        public string Floor { get; set; }
+        public int BathroomCount { get; set; }
+        public string HeatingType { get; set; }
+        public string ParkingType { get; set; }
+        public bool HasElevator { get; set; }
+        public bool IsFurnished { get; set; }
+        public bool HasBalcony { get; set; }
+        public bool InSite { get; set; }
+
         public int CategoryId { get; set; }
         public Category Category { get; set; }
+
+        public List<ListingPhoto> Photos { get; set; }
     }
 }

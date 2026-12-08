@@ -1,14 +1,14 @@
-@model MessageModel
+@model ConversationModel
 @{
-    ViewData["Title"] = "Mesaj Sil";
+    ViewData["Title"] = "Mesajlaşma Sil";
 }
 
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-5">
         <div class="card">
-            <div class="card-header"><h3>Mesaj Sil</h3></div>
+            <div class="card-header"><h3>Mesajlaşma Sil</h3></div>
             <div class="card-body">
-                <div class="alert alert-danger">@Model.FullName adlı kişiden gelen mesaj silinecektir onaylıyor musunuz?</div>
+                <div class="alert alert-danger"><b>@Model.UserFullName</b> ile <b>@Model.ListingTitle</b> ilanı hakkındaki tüm mesajlar silinecektir. Onaylıyor musunuz?</div>
                 <form asp-action="Delete" method="post">
                     <input type="hidden" asp-for="Id" />
                     <input type="submit" class="btn btn-outline-danger" value="Sil" />
