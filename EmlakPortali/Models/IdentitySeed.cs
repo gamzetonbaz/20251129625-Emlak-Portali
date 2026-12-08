@@ -12,7 +12,7 @@ namespace EmlakPortali.Models
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
 
-            await context.Database.MigrateAsync();
+            await MigrateDatabase(context);
 
             foreach (var roleName in new[] { "Admin", "Uye" })
             {
@@ -46,6 +46,48 @@ namespace EmlakPortali.Models
 
                 context.Conversations.AddRange(conversation1, conversation2);
                 await context.SaveChangesAsync();
+            }
+        }
+
+        private static async Task MigrateDatabase(AppDbContext context)
+        {
+            var connectionString = context.Database.GetConnectionString() ?? "";
+            var isLocalDb = connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase);
+
+            for (int deneme = 1; deneme <= 5; deneme++)
+            {
+                if (isLocalDb)
+                {
+                    StartLocalDb();
+                }
+                try
+                {
+                    await context.Database.MigrateAsync();
+                    return;
+                }
+                catch (Microsoft.Data.SqlClient.SqlException) when (deneme < 5)
+                {
+                    await Task.Delay(3000);
+                }
+            }
+        }
+
+        private static void StartLocalDb()
+        {
+            try
+            {
+                var startInfo = new System.Diagnostics.ProcessStartInfo("sqllocaldb", "start MSSQLLocalDB")
+                {
+                    CreateNoWindow = true,
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true
+                };
+                using var process = System.Diagnostics.Process.Start(startInfo);
+                process?.WaitForExit(30000);
+            }
+            catch (Exception)
+            {
             }
         }
 

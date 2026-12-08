@@ -42,6 +42,8 @@ YouTube: (link eklenecek)
 
 1. Projeyi Visual Studio 2022 ile açın.
 2. Projeyi çalıştırın (F5). Veritabanı ilk çalıştırmada otomatik oluşturulur.
+   Bağlantı cümlesi (`appsettings.json`) yerel SQL Server'ı kullanır: `Server=.;Database=GamzeEmlakDB;Trusted_Connection=True`.
+   Bilgisayarda yalnızca LocalDB varsa `Server=.` yerine `Server=(localdb)\\MSSQLLocalDB` yazılabilir.
    İsterseniz önce Package Manager Console'da `Update-Database` komutunu çalıştırabilirsiniz.
 
 ## Giriş Bilgileri
