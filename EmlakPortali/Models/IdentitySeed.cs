@@ -25,6 +25,9 @@ namespace EmlakPortali.Models
             var admin = await CreateUser(userManager, "admin", "Admin123", "Gamze Tonbaz", "admin@gamzeemlak.com", "admin.png", "Admin");
             var uye = await CreateUser(userManager, "uye", "Uye123", "Deneme Üye", "uye@gamzeemlak.com", "no-img.png", "Uye");
             var ayse = await CreateUser(userManager, "ayse", "Ayse123", "Ayşe Demir", "ayse@mail.com", "no-img.png", "Uye");
+            await CreateUser(userManager, "resul", "Resul123", "Resul", "resul@mail.com", "no-img.png", "Uye");
+            await CreateUser(userManager, "funda", "Funda123", "Funda", "funda@mail.com", "no-img.png", "Uye");
+            await CreateUser(userManager, "asya", "Asya123", "Asya", "asya@mail.com", "no-img.png", "Uye");
 
             if (!context.Conversations.Any())
             {

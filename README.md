@@ -53,6 +53,9 @@ YouTube: (link eklenecek)
 | admin | Admin123 | Admin |
 | uye | Uye123 | Uye |
 | ayse | Ayse123 | Uye |
+| resul | Resul123 | Uye |
+| funda | Funda123 | Uye |
+| asya | Asya123 | Uye |
 
 ## Öne Çıkan Özellikler
 
