@@ -530,6 +530,222 @@ namespace EmlakPortali.Migrations
                             Title = "Lapseki'de Deniz Manzaralı Eşyalı 2+1 Daire",
                             Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 8,
+                            BathroomCount = 3,
+                            BuildingAge = 4,
+                            CategoryId = 3,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Kaş'ta Akdeniz ve dağ manzaralı, sonsuzluk havuzlu taş villa. Ahşap tavanlı salon, odada jakuzili ebeveyn yatak odası, havuz başında kameriye ve gölgelikli oturma alanı. Villa eşyalı olarak satılıktır.",
+                            District = "Kaş",
+                            Floor = "Villa (2 Katlı)",
+                            HasBalcony = true,
+                            HasElevator = false,
+                            HeatingType = "Klima",
+                            InSite = false,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Satılık",
+                            ParkingType = "Açık Otopark",
+                            PhotoUrl = "ilan8-1.jpg",
+                            Price = 18500000m,
+                            RoomCount = "4+1",
+                            SquareMeter = 220,
+                            Title = "Kaş'ta Jakuzili Taş Villa",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            BathroomCount = 4,
+                            BuildingAge = 2,
+                            CategoryId = 3,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Kalkan'da tüm odalardan deniz görünen modern villa. Sonsuzluk havuzu, geniş teras, açık mutfaklı salon, deniz manzaralı yatak odaları ve banyolar. Eşyalı satılıktır.",
+                            District = "Kaş",
+                            Floor = "Villa (2 Katlı)",
+                            HasBalcony = true,
+                            HasElevator = false,
+                            HeatingType = "Yerden Isıtma",
+                            InSite = false,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Satılık",
+                            ParkingType = "Açık Otopark",
+                            PhotoUrl = "ilan9-1.jpg",
+                            Price = 21000000m,
+                            RoomCount = "4+1",
+                            SquareMeter = 250,
+                            Title = "Kalkan'da Deniz Manzaralı Modern Villa",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 10,
+                            BathroomCount = 3,
+                            BuildingAge = 5,
+                            CategoryId = 3,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Kalkan koyuna bakan, ortak havuzlu villa sitesinde 3+1 villa. Gün batımı manzaralı teraslar, jakuzi, havuz başı oturma alanı. Eşyalı kiralıktır.",
+                            District = "Kaş",
+                            Floor = "Villa (3 Katlı)",
+                            HasBalcony = true,
+                            HasElevator = false,
+                            HeatingType = "Klima",
+                            InSite = true,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Kiralık",
+                            ParkingType = "Açık Otopark",
+                            PhotoUrl = "ilan10-1.jpg",
+                            Price = 85000m,
+                            RoomCount = "3+1",
+                            SquareMeter = 160,
+                            Title = "Kalkan'da Kiralık Havuzlu Villa",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            BathroomCount = 1,
+                            BuildingAge = 3,
+                            CategoryId = 1,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Konyaaltı sahiline yürüme mesafesinde, site içinde 5. kat daire. Geniş ve aydınlık salon, iki yatak odası, balkondan gün batımı manzarası. Daire eşyalı olarak satılıktır.",
+                            District = "Konyaaltı",
+                            Floor = "5",
+                            HasBalcony = true,
+                            HasElevator = true,
+                            HeatingType = "Kombi (Doğalgaz)",
+                            InSite = true,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Satılık",
+                            ParkingType = "Kapalı Otopark",
+                            PhotoUrl = "ilan11-1.jpg",
+                            Price = 6750000m,
+                            RoomCount = "2+1",
+                            SquareMeter = 110,
+                            Title = "Konyaaltı'nda Eşyalı Satılık 2+1 Daire",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 12,
+                            BathroomCount = 3,
+                            BuildingAge = 1,
+                            CategoryId = 1,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Lara'da yeni binada, çatı katı dubleks daire. Açık mutfaklı geniş salon, kemer pencereli yatak odaları, mermer kaplı küvetli banyolar ve gömme dolaplar. Hiç oturulmamış, eşyasız.",
+                            District = "Muratpaşa",
+                            Floor = "Çatı Dubleksi",
+                            HasBalcony = true,
+                            HasElevator = true,
+                            HeatingType = "Yerden Isıtma",
+                            InSite = true,
+                            IsActive = true,
+                            IsFurnished = false,
+                            ListingType = "Satılık",
+                            ParkingType = "Kapalı Otopark",
+                            PhotoUrl = "ilan12-1.jpg",
+                            Price = 14900000m,
+                            RoomCount = "4+1",
+                            SquareMeter = 210,
+                            Title = "Lara'da Eşyasız Satılık 4+1 Dubleks",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 13,
+                            BathroomCount = 1,
+                            BuildingAge = 40,
+                            CategoryId = 2,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Demre'de restore edilmiş geleneksel taş ev. Ahşap detaylı oturma odası, sedir köşesi, mavi pencereli yatak odası ve rustik mutfak. Ev mevcut eşyalarıyla birlikte satılıktır.",
+                            District = "Demre",
+                            Floor = "Müstakil (Tek Katlı)",
+                            HasBalcony = false,
+                            HasElevator = false,
+                            HeatingType = "Soba",
+                            InSite = false,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Satılık",
+                            ParkingType = "Yok",
+                            PhotoUrl = "ilan13-1.jpg",
+                            Price = 5200000m,
+                            RoomCount = "3+1",
+                            SquareMeter = 140,
+                            Title = "Demre'de Restore Edilmiş Taş Ev",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 14,
+                            BathroomCount = 2,
+                            BuildingAge = 6,
+                            CategoryId = 3,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Kaş'ta özel havuzlu, bahçeli villa. Havuza açılan salon, renkli dekorasyonlu yatak odası ve havuz başında şezlonglar. Eşyalı kiralıktır.",
+                            District = "Kaş",
+                            Floor = "Villa (Tek Katlı)",
+                            HasBalcony = false,
+                            HasElevator = false,
+                            HeatingType = "Klima",
+                            InSite = false,
+                            IsActive = true,
+                            IsFurnished = true,
+                            ListingType = "Kiralık",
+                            ParkingType = "Açık Otopark",
+                            PhotoUrl = "ilan14-1.jpg",
+                            Price = 75000m,
+                            RoomCount = "3+1",
+                            SquareMeter = 180,
+                            Title = "Kaş'ta Kiralık Havuzlu Villa",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 15,
+                            BathroomCount = 0,
+                            BuildingAge = 0,
+                            CategoryId = 4,
+                            City = "Antalya",
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Elmalı Gömbe yaylasında, çam ormanı ve dağ manzaralı 2.000 m² arsa. Düz ve ulaşımı kolay, yayla evi yapmaya uygun.",
+                            District = "Elmalı",
+                            Floor = "-",
+                            HasBalcony = false,
+                            HasElevator = false,
+                            HeatingType = "Yok",
+                            InSite = false,
+                            IsActive = true,
+                            IsFurnished = false,
+                            ListingType = "Satılık",
+                            ParkingType = "Yok",
+                            PhotoUrl = "ilan15-1.jpg",
+                            Price = 1850000m,
+                            RoomCount = "-",
+                            SquareMeter = 2000,
+                            Title = "Elmalı Gömbe'de Satılık Arsa",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ViewCount = 0
                         });
                 });
 
@@ -1047,6 +1263,573 @@ namespace EmlakPortali.Migrations
                             IsActive = true,
                             ListingId = 7,
                             PhotoUrl = "ilan7-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 8,
+                            PhotoUrl = "ilan8-9.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-9.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 9,
+                            PhotoUrl = "ilan9-10.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 77,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 78,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 79,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 80,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 10,
+                            PhotoUrl = "ilan10-9.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 11,
+                            PhotoUrl = "ilan11-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 12,
+                            PhotoUrl = "ilan12-9.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-6.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-7.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-8.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 13,
+                            PhotoUrl = "ilan13-9.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 14,
+                            PhotoUrl = "ilan14-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 14,
+                            PhotoUrl = "ilan14-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 14,
+                            PhotoUrl = "ilan14-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 14,
+                            PhotoUrl = "ilan14-4.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 14,
+                            PhotoUrl = "ilan14-5.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 15,
+                            PhotoUrl = "ilan15-1.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 15,
+                            PhotoUrl = "ilan15-2.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 15,
+                            PhotoUrl = "ilan15-3.jpg",
+                            Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Created = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            ListingId = 15,
+                            PhotoUrl = "ilan15-4.jpg",
                             Updated = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });

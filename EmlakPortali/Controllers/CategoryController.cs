@@ -24,6 +24,26 @@ namespace EmlakPortali.Controllers
             _notyf = notyf;
         }
 
+        [HttpPost]
+        public async Task<IActionResult> ChangeStatus(int id)
+        {
+            var result = new ResultModel();
+            var category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null)
+            {
+                result.Status = false;
+                result.Message = "Kategori Bulunamadı!";
+                return Json(result);
+            }
+            category.IsActive = !category.IsActive;
+            category.Updated = DateTime.Now;
+            await _categoryRepository.UpdateAsync(category);
+
+            result.Status = category.IsActive;
+            result.Message = category.IsActive ? "Kategori Aktif Yapıldı" : "Kategori Pasif Yapıldı";
+            return Json(result);
+        }
+
         public async Task<IActionResult> Index()
         {
             var categories = await _categoryRepository.GetAllAsync();

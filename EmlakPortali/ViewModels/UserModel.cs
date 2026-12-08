@@ -26,5 +26,8 @@ namespace EmlakPortali.ViewModels
 
         [Display(Name = "Roller")]
         public List<string> Roles { get; set; } = new List<string>();
+
+        [Display(Name = "Kilitli")]
+        public bool IsLocked { get; set; }
     }
 }

@@ -8,7 +8,15 @@
         <div class="card">
             <div class="card-header"><h3>İlanlar</h3></div>
             <div class="card-body">
-                <a asp-action="Add" class="btn btn-outline-primary mb-3">Ekle</a>
+                <div class="d-flex justify-content-between mb-3">
+                    <a asp-action="Add" class="btn btn-outline-primary">Ekle</a>
+                    <div class="input-group" style="max-width:360px;">
+                        <input type="text" class="form-control" id="txtSearch" placeholder="Başlık, il veya ilçe ile ara..." autocomplete="off" />
+                        <div class="input-group-append">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        </div>
+                    </div>
+                </div>
                 <table class="table table-hover">
                     <thead>
                         <tr>
@@ -25,7 +33,7 @@
                             <th>Düzenle - Sil</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="tblListings">
                         @foreach (var item in Model)
                         {
                             <tr>
@@ -58,7 +66,7 @@
                 </table>
             </div>
             <div class="card-footer">
-                Toplam İlan Sayısı : @Model.Count
+                Toplam İlan Sayısı : <span id="lblCount">@Model.Count</span>
             </div>
         </div>
     </div>
@@ -67,7 +75,44 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
-            $(".btnStatus").click(function () {
+            var timer;
+            $("#txtSearch").keyup(function () {
+                clearTimeout(timer);
+                timer = setTimeout(SearchListings, 300);
+            });
+
+            function SearchListings() {
+                $.ajax({
+                    url: "/Listing/Search",
+                    method: "Get",
+                    data: { q: $("#txtSearch").val() },
+                    success: function (data) {
+                        var rows = "";
+                        $.each(data, function (i, item) {
+                            rows += '<tr>';
+                            rows += '<td>' + item.id + '</td>';
+                            rows += '<td><img src="/listingPhotos/' + item.photoUrl + '" style="height:50px;" /></td>';
+                            rows += '<td>' + item.title + '</td>';
+                            rows += '<td>' + item.categoryName + '</td>';
+                            rows += '<td>' + item.listingType + '</td>';
+                            rows += '<td>' + item.roomCount + ' / ' + item.squareMeter + ' m²</td>';
+                            rows += '<td>' + (item.isFurnished ? "Eşyalı" : "Eşyasız") + '</td>';
+                            rows += '<td>' + Number(item.price).toLocaleString("tr-TR") + ' TL</td>';
+                            rows += '<td>' + item.city + ' / ' + item.district + '</td>';
+                            rows += '<td>' + (item.isActive ? '<button class="btn btn-success btn-sm btnStatus" data-id="' + item.id + '">Aktif</button>' : '<button class="btn btn-danger btn-sm btnStatus" data-id="' + item.id + '">Pasif</button>') + '</td>';
+                            rows += '<td><a href="/Listing/Update/' + item.id + '" class="btn btn-outline-primary btn-sm">Düzenle</a> <a href="/Listing/Delete/' + item.id + '" class="btn btn-outline-danger btn-sm">Sil</a></td>';
+                            rows += '</tr>';
+                        });
+                        if (data.length == 0) {
+                            rows = '<tr><td colspan="11" class="text-center text-muted">Aranan kriterde ilan bulunamadı.</td></tr>';
+                        }
+                        $("#tblListings").html(rows);
+                        $("#lblCount").html(data.length);
+                    }
+                });
+            }
+
+            $(document).on("click", ".btnStatus", function () {
                 var btn = $(this);
                 var id = btn.attr("data-id");
                 $.ajax({

@@ -42,6 +42,22 @@ namespace EmlakPortali.Controllers
             return View(listingModels);
         }
 
+        public async Task<IActionResult> Search(string q)
+        {
+            var listings = await _listingRepository.GetAllWithCategoryAsync();
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var text = q.ToLower();
+                listings = listings.Where(x => x.Title.ToLower().Contains(text) || x.City.ToLower().Contains(text) || x.District.ToLower().Contains(text)).ToList();
+            }
+            var listingModels = _mapper.Map<List<ListingModel>>(listings);
+            foreach (var item in listingModels)
+            {
+                item.CategoryName = listings.First(x => x.Id == item.Id).Category.Name;
+            }
+            return Json(listingModels);
+        }
+
         public async Task<IActionResult> Add()
         {
             await LoadCategories();

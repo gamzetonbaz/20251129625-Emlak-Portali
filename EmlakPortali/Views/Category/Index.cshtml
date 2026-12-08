@@ -29,11 +29,11 @@
                                 <td>
                                     @if (item.IsActive)
                                     {
-                                        <span class="badge bg-success text-white">Aktif</span>
+                                        <button class="btn btn-success btn-sm btnStatus" data-id="@item.Id">Aktif</button>
                                     }
                                     else
                                     {
-                                        <span class="badge bg-danger text-white">Pasif</span>
+                                        <button class="btn btn-danger btn-sm btnStatus" data-id="@item.Id">Pasif</button>
                                     }
                                 </td>
                                 <td>
@@ -51,3 +51,27 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".btnStatus").click(function () {
+                var btn = $(this);
+                $.ajax({
+                    url: "/Category/ChangeStatus/" + btn.attr("data-id"),
+                    method: "Post",
+                    success: function (d) {
+                        if (d.status) {
+                            btn.removeClass("btn-danger").addClass("btn-success").html("Aktif");
+                        } else {
+                            btn.removeClass("btn-success").addClass("btn-danger").html("Pasif");
+                        }
+                    },
+                    error: function () {
+                        alert("Durum değiştirilemedi!");
+                    }
+                });
+            });
+        });
+    </script>
+}

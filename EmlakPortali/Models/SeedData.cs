@@ -79,10 +79,82 @@ namespace EmlakPortali.Models
                     BuildingAge = 0, Floor = "4", BathroomCount = 1, HeatingType = "Klima", ParkingType = "Açık Otopark",
                     HasElevator = true, IsFurnished = true, HasBalcony = true, InSite = true,
                     IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 8, Title = "Kaş'ta Jakuzili Taş Villa", ListingType = "Satılık", Price = 18500000, CategoryId = 3,
+                    Description = "Kaş'ta Akdeniz ve dağ manzaralı, sonsuzluk havuzlu taş villa. Ahşap tavanlı salon, odada jakuzili ebeveyn yatak odası, havuz başında kameriye ve gölgelikli oturma alanı. Villa eşyalı olarak satılıktır.",
+                    RoomCount = "4+1", SquareMeter = 220, City = "Antalya", District = "Kaş", PhotoUrl = "ilan8-1.jpg",
+                    BuildingAge = 4, Floor = "Villa (2 Katlı)", BathroomCount = 3, HeatingType = "Klima", ParkingType = "Açık Otopark",
+                    HasElevator = false, IsFurnished = true, HasBalcony = true, InSite = false,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 9, Title = "Kalkan'da Deniz Manzaralı Modern Villa", ListingType = "Satılık", Price = 21000000, CategoryId = 3,
+                    Description = "Kalkan'da tüm odalardan deniz görünen modern villa. Sonsuzluk havuzu, geniş teras, açık mutfaklı salon, deniz manzaralı yatak odaları ve banyolar. Eşyalı satılıktır.",
+                    RoomCount = "4+1", SquareMeter = 250, City = "Antalya", District = "Kaş", PhotoUrl = "ilan9-1.jpg",
+                    BuildingAge = 2, Floor = "Villa (2 Katlı)", BathroomCount = 4, HeatingType = "Yerden Isıtma", ParkingType = "Açık Otopark",
+                    HasElevator = false, IsFurnished = true, HasBalcony = true, InSite = false,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 10, Title = "Kalkan'da Kiralık Havuzlu Villa", ListingType = "Kiralık", Price = 85000, CategoryId = 3,
+                    Description = "Kalkan koyuna bakan, ortak havuzlu villa sitesinde 3+1 villa. Gün batımı manzaralı teraslar, jakuzi, havuz başı oturma alanı. Eşyalı kiralıktır.",
+                    RoomCount = "3+1", SquareMeter = 160, City = "Antalya", District = "Kaş", PhotoUrl = "ilan10-1.jpg",
+                    BuildingAge = 5, Floor = "Villa (3 Katlı)", BathroomCount = 3, HeatingType = "Klima", ParkingType = "Açık Otopark",
+                    HasElevator = false, IsFurnished = true, HasBalcony = true, InSite = true,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 11, Title = "Konyaaltı'nda Eşyalı Satılık 2+1 Daire", ListingType = "Satılık", Price = 6750000, CategoryId = 1,
+                    Description = "Konyaaltı sahiline yürüme mesafesinde, site içinde 5. kat daire. Geniş ve aydınlık salon, iki yatak odası, balkondan gün batımı manzarası. Daire eşyalı olarak satılıktır.",
+                    RoomCount = "2+1", SquareMeter = 110, City = "Antalya", District = "Konyaaltı", PhotoUrl = "ilan11-1.jpg",
+                    BuildingAge = 3, Floor = "5", BathroomCount = 1, HeatingType = "Kombi (Doğalgaz)", ParkingType = "Kapalı Otopark",
+                    HasElevator = true, IsFurnished = true, HasBalcony = true, InSite = true,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 12, Title = "Lara'da Eşyasız Satılık 4+1 Dubleks", ListingType = "Satılık", Price = 14900000, CategoryId = 1,
+                    Description = "Lara'da yeni binada, çatı katı dubleks daire. Açık mutfaklı geniş salon, kemer pencereli yatak odaları, mermer kaplı küvetli banyolar ve gömme dolaplar. Hiç oturulmamış, eşyasız.",
+                    RoomCount = "4+1", SquareMeter = 210, City = "Antalya", District = "Muratpaşa", PhotoUrl = "ilan12-1.jpg",
+                    BuildingAge = 1, Floor = "Çatı Dubleksi", BathroomCount = 3, HeatingType = "Yerden Isıtma", ParkingType = "Kapalı Otopark",
+                    HasElevator = true, IsFurnished = false, HasBalcony = true, InSite = true,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 13, Title = "Demre'de Restore Edilmiş Taş Ev", ListingType = "Satılık", Price = 5200000, CategoryId = 2,
+                    Description = "Demre'de restore edilmiş geleneksel taş ev. Ahşap detaylı oturma odası, sedir köşesi, mavi pencereli yatak odası ve rustik mutfak. Ev mevcut eşyalarıyla birlikte satılıktır.",
+                    RoomCount = "3+1", SquareMeter = 140, City = "Antalya", District = "Demre", PhotoUrl = "ilan13-1.jpg",
+                    BuildingAge = 40, Floor = "Müstakil (Tek Katlı)", BathroomCount = 1, HeatingType = "Soba", ParkingType = "Yok",
+                    HasElevator = false, IsFurnished = true, HasBalcony = false, InSite = false,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 14, Title = "Kaş'ta Kiralık Havuzlu Villa", ListingType = "Kiralık", Price = 75000, CategoryId = 3,
+                    Description = "Kaş'ta özel havuzlu, bahçeli villa. Havuza açılan salon, renkli dekorasyonlu yatak odası ve havuz başında şezlonglar. Eşyalı kiralıktır.",
+                    RoomCount = "3+1", SquareMeter = 180, City = "Antalya", District = "Kaş", PhotoUrl = "ilan14-1.jpg",
+                    BuildingAge = 6, Floor = "Villa (Tek Katlı)", BathroomCount = 2, HeatingType = "Klima", ParkingType = "Açık Otopark",
+                    HasElevator = false, IsFurnished = true, HasBalcony = false, InSite = false,
+                    IsActive = true, Created = tarih, Updated = tarih
+                },
+                new Listing()
+                {
+                    Id = 15, Title = "Elmalı Gömbe'de Satılık Arsa", ListingType = "Satılık", Price = 1850000, CategoryId = 4,
+                    Description = "Elmalı Gömbe yaylasında, çam ormanı ve dağ manzaralı 2.000 m² arsa. Düz ve ulaşımı kolay, yayla evi yapmaya uygun.",
+                    RoomCount = "-", SquareMeter = 2000, City = "Antalya", District = "Elmalı", PhotoUrl = "ilan15-1.jpg",
+                    BuildingAge = 0, Floor = "-", BathroomCount = 0, HeatingType = "Yok", ParkingType = "Yok",
+                    HasElevator = false, IsFurnished = false, HasBalcony = false, InSite = false,
+                    IsActive = true, Created = tarih, Updated = tarih
                 }
             );
 
-            var photoCounts = new Dictionary<int, int> { { 1, 8 }, { 2, 8 }, { 3, 7 }, { 4, 9 }, { 5, 8 }, { 6, 6 }, { 7, 8 } };
+            var photoCounts = new Dictionary<int, int> { { 1, 8 }, { 2, 8 }, { 3, 7 }, { 4, 9 }, { 5, 8 }, { 6, 6 }, { 7, 8 }, { 8, 9 }, { 9, 10 }, { 10, 9 }, { 11, 8 }, { 12, 9 }, { 13, 9 }, { 14, 5 }, { 15, 4 } };
             var photos = new List<ListingPhoto>();
             var photoId = 1;
             foreach (var item in photoCounts)

@@ -35,9 +35,47 @@ namespace EmlakPortali.Controllers
             {
                 var userModel = _mapper.Map<UserModel>(user);
                 userModel.Roles = (await _userManager.GetRolesAsync(user)).ToList();
+                userModel.IsLocked = user.LockoutEnd != null && user.LockoutEnd > DateTimeOffset.Now;
                 userModels.Add(userModel);
             }
             return View(userModels);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleLock(string id)
+        {
+            var result = new ResultModel();
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null)
+            {
+                result.Status = false;
+                result.Message = "Kullanıcı Bulunamadı!";
+                return Json(result);
+            }
+            if (user.UserName == User.Identity.Name)
+            {
+                result.Status = false;
+                result.Message = "Kendi Hesabınızı Kilitleyemezsiniz!";
+                return Json(result);
+            }
+
+            var isLocked = user.LockoutEnd != null && user.LockoutEnd > DateTimeOffset.Now;
+            if (isLocked)
+            {
+                await _userManager.SetLockoutEndDateAsync(user, null);
+                await _userManager.ResetAccessFailedCountAsync(user);
+                result.Status = false;
+                result.Message = "Kullanıcının Kilidi Açıldı";
+            }
+            else
+            {
+                await _userManager.SetLockoutEnabledAsync(user, true);
+                await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.MaxValue);
+                await _userManager.UpdateSecurityStampAsync(user);
+                result.Status = true;
+                result.Message = "Kullanıcı Kilitlendi";
+            }
+            return Json(result);
         }
 
         public IActionResult Add()
