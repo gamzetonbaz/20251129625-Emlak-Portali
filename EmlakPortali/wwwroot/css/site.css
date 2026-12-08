@@ -219,3 +219,19 @@ body {
   color: #6c757d;
   margin-bottom: 2px;
 }
+
+.filter-group {
+  border-top: 1px solid #eef0f3;
+  padding-top: 8px;
+  margin-bottom: 8px;
+}
+
+.filter-group .form-check {
+  font-size: .9rem;
+  margin-bottom: 2px;
+}
+
+.filter-checks .form-check-inline {
+  width: 30%;
+  margin-right: 0;
+}

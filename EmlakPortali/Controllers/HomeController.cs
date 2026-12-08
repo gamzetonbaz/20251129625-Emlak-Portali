@@ -114,44 +114,37 @@ namespace EmlakPortali.Controllers
             {
                 listings = listings.Where(x => x.SquareMeter <= filter.MaxSquareMeter).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.RoomCount))
-            {
-                listings = listings.Where(x => x.RoomCount == filter.RoomCount).ToList();
-            }
             if (filter.MaxBuildingAge != null)
             {
                 listings = listings.Where(x => x.BuildingAge <= filter.MaxBuildingAge).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.HeatingType))
+            if (filter.RoomCounts.Count > 0)
             {
-                listings = listings.Where(x => x.HeatingType == filter.HeatingType).ToList();
+                listings = listings.Where(x => filter.RoomCounts.Contains(x.RoomCount)).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.ParkingType))
+            if (filter.HeatingTypes.Count > 0)
             {
-                if (filter.ParkingType == "Var")
-                {
-                    listings = listings.Where(x => x.ParkingType != "Yok").ToList();
-                }
-                else
-                {
-                    listings = listings.Where(x => x.ParkingType == filter.ParkingType).ToList();
-                }
+                listings = listings.Where(x => filter.HeatingTypes.Contains(x.HeatingType)).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.Elevator))
+            if (filter.ParkingTypes.Count > 0)
             {
-                listings = listings.Where(x => x.HasElevator == (filter.Elevator == "Var")).ToList();
+                listings = listings.Where(x => filter.ParkingTypes.Contains(x.ParkingType)).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.Furnished))
+            if (filter.Furnished.Count == 1)
             {
-                listings = listings.Where(x => x.IsFurnished == (filter.Furnished == "Eşyalı")).ToList();
+                listings = listings.Where(x => x.IsFurnished == filter.Furnished.Contains("Eşyalı")).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.Balcony))
+            if (filter.Elevator)
             {
-                listings = listings.Where(x => x.HasBalcony == (filter.Balcony == "Var")).ToList();
+                listings = listings.Where(x => x.HasElevator).ToList();
             }
-            if (!string.IsNullOrEmpty(filter.Site))
+            if (filter.Balcony)
             {
-                listings = listings.Where(x => x.InSite == (filter.Site == "Evet")).ToList();
+                listings = listings.Where(x => x.HasBalcony).ToList();
+            }
+            if (filter.Site)
+            {
+                listings = listings.Where(x => x.InSite).ToList();
             }
 
             if (filter.Sort == "artan")
