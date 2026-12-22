@@ -1,6 +1,6 @@
 # Gamze Emlak - Emlak Portalı
 
-İnternet Programcılığı I dersi final projesi.
+Merhaba, ben Gamze Tonbaz. Bu proje, İnternet Programcılığı I dersi final projem.
 
 | | |
 |---|---|
@@ -11,20 +11,27 @@
 
 ![Ana sayfa](docs/anasayfa.jpg)
 
-## Proje Hakkında
+## Projem Hakkında
 
-Gamze Emlak, Antalya merkezli bir emlak ofisi için hazırlanmış bir ilan portalıdır. Ziyaretçiler satılık ve kiralık daire, villa, müstakil ev, arsa ve işyeri ilanlarını inceler; üye olanlar ilanları favorilerine ekler ve emlakçıyla site üzerinden yazışır. Emlakçı ise ilanları, mesajları, ev gösterme randevularını ve üyeleri yönetim panelinden yönetir.
+Öğrenci numaramın son rakamı 5 olduğu için konum Emlak Portalı oldu. Sitemi Antalya'da çalışan bir emlakçının kendi sitesi gibi düşündüm ve adını **Gamze Emlak** koydum. İlanları emlakçı ekliyor, ziyaretçiler de bu ilanlara bakıyor. Üye olanlar beğendikleri ilanı favorilerine ekleyip emlakçıyla site üzerinden yazışabiliyor.
 
-Projede iki ayrı arayüz vardır:
+Sitemde iki ayrı bölüm var:
 
-- **Genel arayüz:** Ziyaretçilerin ve üyelerin kullandığı site
-- **Yönetim paneli:** Sadece yönetici rolündeki kullanıcıların girebildiği bölüm
+- **Genel site:** Ziyaretçilerin ve üyelerin gezdiği bölüm
+- **Yönetim paneli:** Sadece yöneticinin girebildiği bölüm. İlanlar, mesajlar, randevular ve üyeler buradan yönetiliyor.
 
-Sitede başlangıç verisi olarak 5 kategoride 15 ilan bulunur. İlanların 8'i Antalya'dadır. Diğer şehirlerdeki ilanlarda, ilanın anlaşmalı ofis aracılığıyla gösterildiği belirtilir.
+## Projeyi Hazırlarken Düşündüklerim
+
+- **Ana sayfa ile ilanlar ayrı olsun istedim.** İkisi başta birbirine çok benziyordu. Ana sayfayı tanıtım sayfası, İlanlar'ı da arama yapılan sayfa olarak ayırdım.
+- **Fotoğraflar aynı evden olsun istedim.** Bir ilanda birbiriyle alakasız evlerin fotoğrafını görmek güven vermiyor. Bu yüzden her ilanın galerisinde aynı yere ait fotoğraflar var ve açıklamalar da fotoğraflara uygun.
+- **Ev ararken önemli olan bilgiler yazsın istedim.** Isıtma, bina yaşı, otopark, asansör, eşyalı mı eşyasız mı gibi bilgiler ev seçerken çok önemli. Bunları hem ilan sayfasına hem filtreye koydum.
+- **Filtrede "fark etmez" yazısını sevmedim.** Diğer emlak sitelerindeki gibi işaret kutuları kullandım. Kutu işaretlenmezse bütün ilanlar geliyor.
+- **Mesajlaşma karşılıklı olsun istedim.** İlk halinde üye mesaj atıyordu ama emlakçı site içinden cevap veremiyordu. Bunu, iki tarafın da yazabildiği bir sohbet ekranına çevirdim.
+- **İlanların çoğu Antalya'da olsun istedim.** Antalya'daki bir emlakçı başka şehirdeki evi nasıl gösterecek diye düşündüm. Bu yüzden 15 ilanın 8'i Antalya'da. Diğer şehirlerdeki ilanlarda da evin anlaşmalı ofis aracılığıyla gösterildiği yazıyor.
 
 ## Tanıtım Videosu
 
-Sitenin kullanımını gösteren video: **https://youtu.be/B2eGgXD0_iw**
+Sitemi nasıl kullandığımı anlattığım video: **https://youtu.be/B2eGgXD0_iw**
 
 ## Site Tanıtımı
 
@@ -32,19 +39,19 @@ Sitenin kullanımını gösteren video: **https://youtu.be/B2eGgXD0_iw**
 
 ![İlanlar](docs/ilanlar.jpg)
 
-İlanlar; kategori, satılık/kiralık, il/ilçe, fiyat aralığı, metrekare aralığı, bina yaşı, oda sayısı, ısıtma, otopark, eşya durumu, asansör, balkon ve site içi olma durumuna göre süzülür. Birden fazla seçenek aynı anda işaretlenebilir. Sonuçlar AJAX ile geldiği için sayfa yenilenmez.
+İlanları kategoriye, satılık veya kiralık olmasına, il ve ilçeye, fiyata, metrekareye, bina yaşına, oda sayısına, ısıtmaya, otoparka, eşya durumuna, asansöre, balkona ve site içinde olmasına göre süzebiliyoruz. Birden fazla kutu aynı anda işaretlenebiliyor. Sonuçlar AJAX ile geldiği için sayfa yenilenmiyor.
 
 ### İlan detayı
 
 ![İlan detayı](docs/ilan-detay.jpg)
 
-Her ilanın fotoğraf galerisi, açıklaması ve ayrıntılı özellik listesi vardır. Üyeler kalp düğmesiyle ilanı favorilerine ekler, aynı sayfadan emlakçıya mesaj gönderir.
+Her ilanın fotoğraf galerisi, açıklaması ve özellik listesi var. Üyeler kalp düğmesine basarak ilanı favorilerine ekliyor, aynı sayfadan emlakçıya mesaj da gönderebiliyor.
 
 ### Üye ile emlakçı arasında mesajlaşma
 
 ![Mesajlaşma](docs/mesajlasma.jpg)
 
-Üye ve emlakçı bir ilan hakkında karşılıklı yazışır. Mesajlar SignalR ile karşı tarafa anında ulaşır, sayfayı yenilemek gerekmez. Üye sadece kendi yazışmalarını görebilir.
+Üye ve emlakçı bir ilan hakkında karşılıklı yazışıyor. SignalR kullandığım için mesaj karşı tarafa anında düşüyor, sayfayı yenilemek gerekmiyor. Her üye sadece kendi mesajlarını görebiliyor.
 
 ### Üye sayfaları
 
@@ -57,7 +64,7 @@ Her ilanın fotoğraf galerisi, açıklaması ve ayrıntılı özellik listesi v
 
 ![Yönetim paneli](docs/yonetim-paneli.jpg)
 
-Panelde ilan, kullanıcı, favori ve okunmamış mesaj sayıları, son mesajlaşmalar ve en çok görüntülenen ilanlar yer alır. Yeni bir mesaj, üyelik veya favori olduğunda bildirim SignalR ile anında ekrana düşer.
+Panelin girişinde ilan, kullanıcı, favori ve okunmamış mesaj sayıları, son mesajlaşmalar ve en çok bakılan ilanlar var. Biri mesaj attığında, üye olduğunda ya da bir ilanı favorisine eklediğinde bildirim SignalR ile anında ekrana düşüyor.
 
 ![İlan yönetimi](docs/ilan-yonetimi.jpg)
 
@@ -69,9 +76,9 @@ Panelde ilan, kullanıcı, favori ve okunmamış mesaj sayıları, son mesajlaş
 
 ![Randevular](docs/randevular.jpg)
 
-- **Randevular:** Ev gösterme randevuları. Listeleme, ekleme, düzenleme ve silme işlemlerinin tamamı tek sayfada AJAX ile yapılır.
+- **Randevular:** Ev gösterme randevuları. Derste gördüğümüz Todo örneğindeki yapıyı kullandım; listeleme, ekleme, düzenleme ve silme tek sayfada AJAX ile yapılıyor.
 
-## Kullanılan Teknolojiler
+## Kullandığım Teknolojiler
 
 | Teknoloji | Ne için kullanıldı |
 |---|---|
@@ -89,7 +96,7 @@ Panelde ilan, kullanıcı, favori ve okunmamış mesaj sayıları, son mesajlaş
 
 ## Projenin Yapısı
 
-Bir istek şu sırayla işlenir:
+Kullanıcı bir sayfaya girdiğinde işlemler şu sırayla ilerliyor:
 
 ```mermaid
 flowchart LR
@@ -117,7 +124,7 @@ flowchart LR
 
 ## Veritabanı
 
-Tablolar Code-First yaklaşımıyla oluşturulmuştur. Bunlara ek olarak ASP.NET Core Identity'nin kendi tabloları bulunur.
+Code-First yöntemini kullandım. Yani tablolar elle açılmadı, C# sınıflarından migration ile oluştu. Bunların yanında ASP.NET Core Identity'nin kendi tabloları da var.
 
 ```mermaid
 erDiagram
@@ -132,7 +139,7 @@ erDiagram
     AspNetUsers ||--o{ Messages : "gönderir"
 ```
 
-## AJAX Kullanılan Yerler
+## AJAX Kullandığım Yerler
 
 | Bölüm | İşlem | Metot |
 |---|---|---|
@@ -186,4 +193,4 @@ Bağlantı cümlesi `appsettings.json` dosyasındadır ve bilgisayardaki SQL Ser
 | funda | Funda123 | Üye |
 | asya | Asya123 | Üye |
 
-İlan fotoğrafları Pexels'ten alınmıştır (ücretsiz lisans). İlanlar, kişiler ve iletişim bilgileri örnek veridir.
+İlan fotoğraflarını Pexels'ten aldım (ücretsiz lisans). İlanlar, kişiler ve iletişim bilgileri örnektir, gerçek değildir.
