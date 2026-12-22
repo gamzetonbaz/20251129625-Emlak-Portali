@@ -68,6 +68,12 @@ namespace EmlakPortali.Controllers
             }
 
             var conversation = await _conversationRepository.GetByIdAsync(conversationId);
+            if (conversation == null)
+            {
+                _result.Status = false;
+                _result.Message = "Mesajlaşma Bulunamadı!";
+                return Json(_result);
+            }
             var message = new Message();
             message.ConversationId = conversationId;
             message.SenderId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -104,6 +110,11 @@ namespace EmlakPortali.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var conversation = await _conversationRepository.GetWithMessagesAsync(id);
+            if (conversation == null)
+            {
+                _notyf.Error("Mesajlaşma Bulunamadı!");
+                return RedirectToAction("Index");
+            }
             var conversationModel = ConversationModel.Create(conversation, true);
             return View(conversationModel);
         }
