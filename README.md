@@ -31,7 +31,7 @@ Sitemde iki ayrı bölüm var:
 
 ## Tanıtım Videosu
 
-Sitemi nasıl kullandığımı anlattığım video: **https://youtu.be/B2eGgXD0_iw**
+Sitemin nasıl çalıştığını gösteren video: **https://youtu.be/B2eGgXD0_iw**
 
 ## Site Tanıtımı
 
