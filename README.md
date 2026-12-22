@@ -7,7 +7,7 @@
 | **Öğrenci** | Gamze Tonbaz |
 | **Numara** | 20251129625 |
 | **Konu** | Emlak Portalı (numaranın son rakamı 5) |
-| **Tanıtım videosu** | YouTube: (link eklenecek) |
+| **Tanıtım videosu** | [YouTube'da izle](https://youtu.be/B2eGgXD0_iw) |
 
 ![Ana sayfa](docs/anasayfa.jpg)
 
@@ -21,6 +21,10 @@ Projede iki ayrı arayüz vardır:
 - **Yönetim paneli:** Sadece yönetici rolündeki kullanıcıların girebildiği bölüm
 
 Sitede başlangıç verisi olarak 5 kategoride 15 ilan bulunur. İlanların 8'i Antalya'dadır. Diğer şehirlerdeki ilanlarda, ilanın anlaşmalı ofis aracılığıyla gösterildiği belirtilir.
+
+## Tanıtım Videosu
+
+Sitenin kullanımını gösteren video: **https://youtu.be/B2eGgXD0_iw**
 
 ## Site Tanıtımı
 
